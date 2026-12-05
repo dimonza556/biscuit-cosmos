@@ -22,7 +22,7 @@ jobs:
       - run: npm init -y
       - run: npm install playwright
       - run: npx playwright install --with-deps chromium
-      - run: npx python -m http.server 4173 --directory . > /tmp/server.log 2>&1 & echo $! > /tmp/server.pid
+      - run: python3 -m http.server 4173 --directory . > /tmp/server.log 2>&1 & echo $! > /tmp/server.pid
       - run: node .github/scripts/capture-poki-screenshots.mjs
       - uses: actions/upload-artifact@v4
         with:
