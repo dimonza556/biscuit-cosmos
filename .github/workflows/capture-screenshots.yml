@@ -22,8 +22,19 @@ jobs:
       - run: npm init -y
       - run: npm install playwright
       - run: npx playwright install --with-deps chromium
-      - run: python3 -m http.server 4173 --directory . > /tmp/server.log 2>&1 & echo $! > /tmp/server.pid
-      - run: node .github/scripts/capture-poki-screenshots.mjs
+      - name: Start server and capture staged game screens
+        run: |
+          python3 -m http.server 4173 --directory . > /tmp/server.log 2>&1 &
+          SERVER_PID=$!
+          trap "kill $SERVER_PID 2>/dev/null || true" EXIT
+          for attempt in $(seq 1 30); do
+            if curl --silent --fail http://127.0.0.1:4173/ > /dev/null; then
+              break
+            fi
+            sleep 1
+          done
+          curl --silent --fail http://127.0.0.1:4173/ > /dev/null
+          node .github/scripts/capture-poki-screenshots.mjs
       - uses: actions/upload-artifact@v4
         with:
           name: biscuit-cosmos-poki-screenshots
