@@ -24,7 +24,7 @@ const cases = [
       cookies: 14500, totalBaked: 45000, runBaked: 45000, manualBaked: 550, clicks: 550,
       buildings: { crumbSprites: 12, hearthOvens: 8, sprinkleCarts: 3, cookieOrchards: 1 },
       upgrades: ['brassThimble', 'cinnamonStatic', 'doubleKnead', 'sugarCompass', 'spriteAprons'],
-      achievements: ['firstCrumb', 'helpingHands', 'warmWelcome', 'hundredBaked', 'thousandBaked', 'fiftyClicks', 'tenOfOne', 'allRounder', 'upgradeOne', 'tenThousandBaked'],
+      achievements: ['firstCrumb', 'helpingHands', 'warmWelcome', 'hundredBaked', 'thousandBaked', 'fiftyClicks', 'fiveHundredClicks', 'tenOfOne', 'allRounder', 'sugarCatch', 'upgradeOne', 'tenThousandBaked'],
       sugarStars: 1, starDust: 0, prestigeCount: 0, playSeconds: 1450, bestCps: 72
     }
   },
@@ -46,7 +46,7 @@ const cases = [
       achievements: [
         'firstCrumb', 'helpingHands', 'warmWelcome', 'hundredBaked', 'thousandBaked',
         'millionBaked', 'billionBaked', 'fiftyClicks', 'fiveHundredClicks',
-        'tenOfOne', 'allRounder', 'upgradeOne', 'upgradeTen', 'tenThousandBaked',
+        'tenOfOne', 'allRounder', 'sugarCatch', 'upgradeOne', 'upgradeTen', 'oneHour', 'tenThousandBaked',
         'oneHundredBuildings', 'firstMillionPerSecond'
       ],
       sugarStars: 12, starDust: 0, prestigeCount: 0, playSeconds: 12600, bestCps: 12500000
@@ -69,7 +69,7 @@ try {
     const save = {
       version: 1,
       ...item.save,
-      lastSeen: Date.now(),
+      lastSeen: Date.now() + 60_000,
       settings: {
         sound: false,
         reducedMotion: true,
@@ -98,7 +98,7 @@ try {
     await page.locator('#bigCookie').waitFor({ state: 'visible', timeout: 30000 });
     await page.locator('#buildingList').waitFor({ state: 'visible', timeout: 30000 });
     await page.evaluate(() => document.fonts?.ready);
-    await page.waitForTimeout(1400);
+    await page.waitForTimeout(3200);
 
     // Keep the original game UI untouched; capture the full 16:9 game viewport.
     await page.screenshot({
