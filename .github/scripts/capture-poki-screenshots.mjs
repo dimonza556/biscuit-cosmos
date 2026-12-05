@@ -100,6 +100,9 @@ try {
     await page.evaluate(() => document.fonts?.ready);
     await page.waitForTimeout(3200);
 
+    // Dismiss only transient toast notifications so the actual game UI is unobstructed.
+    await page.locator('#toastStack').evaluate(node => node.replaceChildren());
+
     // Keep the original game UI untouched; capture the full 16:9 game viewport.
     await page.screenshot({
       path: `${OUT}/${item.file}`,
