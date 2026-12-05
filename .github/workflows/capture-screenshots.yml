@@ -1,0 +1,31 @@
+name: Capture Poki screenshots
+
+on:
+  push:
+    paths:
+      - ".github/scripts/capture-poki-screenshots.mjs"
+      - ".github/workflows/capture-screenshots.yml"
+      - "index.html"
+      - "game.js"
+      - "styles.css"
+      - "assets/**"
+  workflow_dispatch:
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm init -y
+      - run: npm install playwright
+      - run: npx playwright install --with-deps chromium
+      - run: npx python -m http.server 4173 --directory . > /tmp/server.log 2>&1 & echo $! > /tmp/server.pid
+      - run: node .github/scripts/capture-poki-screenshots.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: biscuit-cosmos-poki-screenshots
+          path: screenshots/*.png
+          retention-days: 7
