@@ -1,0 +1,1600 @@
+:root {
+  --wood-dark:#332017;
+  --wood:#774323;
+  --wood-light:#b7773b;
+  --wood-hi:#d7a260;
+  --paper:#f6e8c9;
+  --paper-light:#fff4d9;
+  --paper-shadow:#d4b482;
+  --ink:#38251b;
+  --blue:#174e83;
+  --blue-mid:#347cb3;
+  --blue-light:#7fc1e4;
+  --grass:#678c45;
+  --gold:#f2c35d;
+  --green:#77b83c;
+  color:var(--ink);
+  font-family:Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box}
+html{min-width:320px;background:#1f354e}
+body{
+  margin:0;min-height:100vh;padding:9px 10px 18px;overflow-x:hidden;
+  background:
+    repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 2px,transparent 2px 6px),
+    radial-gradient(ellipse at 50% 0%,#3c77a2 0,#24496c 43%,#1a2e47 100%);
+  color:var(--ink)
+}
+button,select,input{font:inherit}
+button{cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #ffd66c;outline-offset:2px}
+[hidden]{display:none!important}
+.app-shell{position:relative;z-index:1;max-width:1600px;margin:0 auto}
+.topbar{
+  min-height:62px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px;
+  border:3px solid #2c180e;border-radius:4px;
+  background:linear-gradient(180deg,#bd8249 0%,#8c512c 48%,#68391f 100%);
+  box-shadow:inset 0 2px 0 rgba(255,224,164,.55),inset 0 -3px 0 rgba(40,20,10,.5),0 3px 0 #180f0b;
+}
+.brand{display:flex;align-items:center;gap:10px;min-width:0;color:#fff4d5;text-decoration:none;text-shadow:2px 2px 0 #432314}
+.brand-stamp{display:grid;place-items:center;width:42px;height:42px;border:3px solid #593019;border-radius:50%;background:radial-gradient(circle at 35% 25%,#ffe8a6,#d69b4b 70%);font-size:23px;box-shadow:inset 0 2px 1px #fff0c7,0 2px 0 #4b2917}
+.brand-copy{display:flex;flex-direction:column;gap:1px;min-width:0}
+.brand-copy strong{font:900 23px/1 Georgia,serif;letter-spacing:.02em;white-space:nowrap}
+.brand-copy em{font-style:normal;color:#ffdd79}
+.brand-copy small{color:#f1d3a6;font:700 8px/1.2 Arial,sans-serif;letter-spacing:.12em;white-space:nowrap}
+.top-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.save-status{display:flex;align-items:center;gap:6px;margin-right:5px;color:#ffe8bd;font:700 8px Arial,sans-serif;letter-spacing:.07em;white-space:nowrap}
+.save-dot{width:7px;height:7px;border-radius:50%;background:#a7d56d;box-shadow:0 0 0 2px rgba(0,0,0,.2)}
+.top-link,.icon-btn{min-height:32px;padding:6px 10px;border:2px solid #422312;border-radius:4px;background:linear-gradient(#e2b875,#9b5b30);color:#fff1d2;text-shadow:1px 1px #482515;box-shadow:inset 0 1px rgba(255,240,195,.6),0 2px 0 #3b2113;font:800 9px Arial,sans-serif;letter-spacing:.05em}
+.top-link:hover,.icon-btn:hover{filter:brightness(1.12)}
+.icon-btn{width:34px;padding:3px;font-size:17px}
+.news-ticker{display:flex;align-items:center;gap:10px;min-height:39px;margin:7px 0;padding:6px 13px;border:3px solid #2b190f;border-radius:3px;background:linear-gradient(180deg,#224e76,#12385c);color:#f7e8c9;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 2px 0 #180f0b;text-shadow:1px 1px #12283d;overflow:hidden}
+.ticker-label{flex:none;padding:4px 7px;border:1px solid #9a6d3e;background:#704124;color:#ffe1a0;font:800 8px Arial,sans-serif;letter-spacing:.1em}
+.ticker-star{color:#f7cb6b;font-size:14px;flex:none}
+.news-ticker strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:bold 13px Georgia,serif}
+.game-grid{display:grid;grid-template-columns:minmax(260px,.78fr) minmax(390px,1.42fr) minmax(280px,.9fr);gap:7px;align-items:stretch}
+.panel{min-width:0;overflow:hidden;border:4px solid #2d190f;border-radius:3px;box-shadow:inset 0 0 0 2px #c38a4c,0 3px 0 #180e09;background:var(--paper)}
+.panel-kicker{display:flex;align-items:center;gap:7px;min-height:27px;padding:5px 8px;border:2px solid #482716;background:linear-gradient(#9b6036,#63371e);color:#ffe3ab;text-shadow:1px 1px #412211;font:800 8px Arial,sans-serif;letter-spacing:.12em;white-space:nowrap}
+.kicker-line{height:2px;flex:1;background:rgba(255,226,173,.35)}
+.chapter-mark{font:700 8px Arial,sans-serif;color:#f8cc77}
+.bake-panel{display:flex;flex-direction:column;padding:7px;background:
+  repeating-conic-gradient(from 0deg at 50% 40%,rgba(255,255,255,.055) 0deg 7deg,rgba(0,0,0,.035) 7deg 14deg),
+  radial-gradient(ellipse at 50% 38%,#3c83bd 0,#1d5b94 56%,#124474 100%);color:#fff5dd}
+.cookie-counter{display:flex;flex-direction:column;align-items:center;gap:3px;padding:13px 4px 4px;text-align:center;text-shadow:2px 2px 0 #132c47,-1px -1px 0 #132c47,1px -1px 0 #132c47,-1px 1px 0 #132c47}
+.cookie-counter strong{max-width:100%;font:bold clamp(23px,2.4vw,36px)/1.05 Georgia,serif;overflow-wrap:anywhere;color:#fff4d7}
+.cookie-counter span{font:bold 14px Georgia,serif;color:#d9edff}
+.cookie-stage{position:relative;display:grid;place-items:center;flex:1;min-height:340px;max-height:590px;margin:0 -4px;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,rgba(255,255,255,.14),transparent 58%)}
+.cookie-stage::after{content:"";position:absolute;left:-3%;right:-3%;bottom:-1px;height:18%;z-index:-1;background:linear-gradient(180deg,#d9a552,#b87330);border-top:5px solid #60371d;clip-path:polygon(0 20%,12% 0,23% 17%,38% 0,53% 19%,66% 0,79% 16%,91% 0,100% 16%,100% 100%,0 100%)}
+.stage-glow{position:absolute;width:72%;height:72%;border-radius:50%;background:radial-gradient(circle,rgba(255,230,156,.22),rgba(255,230,156,0) 68%);z-index:-1}
+.orbit{position:absolute;border:2px dashed rgba(233,214,177,.2);border-radius:50%;pointer-events:none}
+.orbit-a{width:86%;height:62%;transform:rotate(-15deg)}
+.orbit-b{width:75%;height:82%;transform:rotate(22deg);opacity:.55}
+.orbit-dot{position:absolute;width:8px;height:8px;border:2px solid #432719;border-radius:50%;background:#f4cd74;box-shadow:0 0 0 3px rgba(255,255,255,.12)}
+.dot-a{top:18%;left:18%}.dot-b{top:36%;right:12%;background:#f3a978}.dot-c{bottom:22%;right:22%}
+.big-cookie{position:relative;display:block;width:min(88%,350px);aspect-ratio:1;border:0;background:transparent;padding:0;z-index:3;filter:drop-shadow(0 12px 0 rgba(23,30,39,.32)) drop-shadow(0 18px 12px rgba(0,0,0,.18));transition:transform .1s ease;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.big-cookie:hover{transform:translateY(-3px) rotate(-1deg)}
+.big-cookie:active,.big-cookie.pressed{transform:scale(.94) rotate(1.5deg)}
+.cookie-art{display:block;width:100%;height:100%;object-fit:contain;user-select:none;pointer-events:none}
+.click-hint{position:absolute;z-index:4;bottom:7%;left:50%;transform:translateX(-50%);white-space:nowrap;color:#fff1ca;text-shadow:1px 1px #3a2416;font:900 9px Arial,sans-serif;letter-spacing:.1em;pointer-events:none;animation:hintPulse 2.2s ease-in-out infinite}
+.click-hint span{color:#ffdc76;font-size:15px;margin-left:4px}
+@keyframes hintPulse{0%,100%{opacity:.55}50%{opacity:1}}
+.bake-mini-stats{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:7px 5px;border-top:3px solid #2a1a13;background:linear-gradient(#d7a45e,#a9662e);color:#fff0c9}
+.bake-mini-stats>div{display:flex;flex-direction:column;gap:2px;padding:4px 6px;border:2px solid #6b3f22;background:rgba(55,30,15,.3);min-width:0}
+.bake-mini-stats small{font:800 8px Arial,sans-serif;letter-spacing:.07em;color:#ffe1a7}
+.bake-mini-stats strong{font:bold 11px Georgia,serif;color:white;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bake-footer{display:flex;justify-content:space-between;gap:6px;padding:7px 5px;border-top:2px solid #714221;background:#e4bd7d;color:#4b2b18}
+.tap-total,.bake-streak{display:flex;align-items:center;gap:6px;min-width:0}
+.tap-icon,.streak-flame{display:grid;place-items:center;flex:none;width:26px;height:26px;border:2px solid #704222;background:#f8e3b5;color:#8b4e28;font-size:15px}
+.bake-footer span:not(.tap-icon):not(.streak-flame){display:flex;flex-direction:column;gap:1px;min-width:0}
+.bake-footer small{color:#704624;font:800 7px Arial,sans-serif;letter-spacing:.05em}
+.bake-footer strong{color:#452819;font:bold 10px Georgia,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.quote-line{margin-top:5px;padding:7px 8px;border:2px solid #734422;background:#f8e7bf;color:#80522c;text-align:center;font:italic 10px Georgia,serif}
+.workshop-panel{display:flex;flex-direction:column;padding:7px;background:linear-gradient(180deg,#dfc18d,#a46d3b)}
+.floor-heading{display:flex;justify-content:space-between;align-items:center;padding:11px 8px 8px;color:#422818}
+.floor-heading h2{margin:0;font:bold 22px Georgia,serif;text-shadow:1px 1px #f4d7a1}
+.floor-heading p{margin:3px 0 0;color:#6b4828;font:bold 10px Arial,sans-serif}
+.floor-lamp{display:grid;place-items:center;width:32px;height:32px;border:3px solid #57351e;border-radius:50%;background:#f3d37e;color:#a86b24;box-shadow:inset 0 1px #fff3cc}
+.production-world{display:flex;flex-direction:column;gap:5px;flex:1;min-height:320px;max-height:680px;overflow:auto;padding:3px 3px 8px;background:linear-gradient(180deg,#9fc8d7,#d1dfc0 65%,#6f8c46 66%,#547138);border:3px solid #553019;box-shadow:inset 0 0 0 2px rgba(255,230,176,.4)}
+.production-lane{position:relative;min-height:76px;overflow:hidden;border:3px solid #593319;box-shadow:inset 0 2px rgba(255,255,255,.4),0 2px 0 rgba(54,34,17,.4);background:linear-gradient(180deg,#8bc5e4 0%,#d1e8e4 70%,#89a94e 71%,#54773a 100%)}
+.production-lane::before{content:"";position:absolute;left:0;right:0;bottom:16px;height:30px;background:radial-gradient(ellipse at 10% 100%,#6c9651 0 45%,transparent 47%),radial-gradient(ellipse at 40% 100%,#83a85e 0 48%,transparent 50%),radial-gradient(ellipse at 75% 100%,#628e4b 0 45%,transparent 47%);opacity:.7}
+.lane-head{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 7px;background:rgba(57,38,26,.76);color:#fff0ca;text-shadow:1px 1px #2c1a10;font:bold 10px Georgia,serif}
+.lane-head small{font:800 8px Arial,sans-serif;color:#ffe6ae;white-space:nowrap}
+.lane-sprites{position:absolute;left:5px;right:5px;bottom:0;height:52px;display:flex;align-items:flex-end;gap:4px;z-index:1;overflow:hidden}
+.production-sprite{width:50px;height:52px;display:grid;place-items:center;flex:none;filter:drop-shadow(1px 2px 0 rgba(40,24,13,.4));animation:helperBob 3s ease-in-out infinite;animation-delay:calc(var(--n,0)*-.16s)}
+.production-sprite img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(1px 2px 0 rgba(40,24,13,.4))}
+@keyframes helperBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.production-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;flex:1;min-height:270px;text-align:center;color:#fff5d8;text-shadow:2px 2px #3e301e;background:radial-gradient(ellipse at 50% 75%,rgba(255,240,187,.25),transparent 65%)}
+.empty-oven{display:grid;place-items:center;width:76px;height:76px;border:4px solid #57371f;border-radius:50%;background:linear-gradient(#f7dfaa,#bb7941);color:#814a2b;font-size:42px;box-shadow:0 5px 0 #4d2c19}
+.production-empty strong{font:bold 18px Georgia,serif}.production-empty small{font:bold 10px Arial,sans-serif;color:#f9e2b7}
+.workshop-note{margin-top:6px;padding:8px 6px;border:2px solid #6b3d20;background:#ecd09a;color:#684322;font:bold 9px Arial,sans-serif;display:flex;gap:7px;align-items:center}
+.workshop-note span:first-child{color:#b87932}
+.recipe-panel{display:flex;flex-direction:column;padding:7px;background:linear-gradient(180deg,#754426,#3c251a)}
+.store-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 9px 10px;border:2px solid #3a2113;background:linear-gradient(#a56a3b,#65371d);color:#fff0cb;box-shadow:inset 0 1px rgba(255,232,185,.3)}
+.store-overline{display:block;color:#f5cd85;font:800 8px Arial,sans-serif;letter-spacing:.13em}
+.store-heading h2{margin:1px 0 0;color:#fff0c9;text-shadow:2px 2px #462615;font:bold 27px Georgia,serif;letter-spacing:.05em}
+.buy-quantity{display:flex;align-items:center;gap:5px;color:#ffdfa3;font:800 8px Arial,sans-serif;letter-spacing:.06em;white-space:nowrap}
+.buy-quantity select{max-width:72px;padding:6px;border:2px solid #392112;border-radius:2px;background:#f5dfb6;color:#4d2b18;font:bold 11px Georgia,serif}
+.tab-row{display:grid;grid-template-columns:.75fr 1.15fr .95fr .72fr;gap:3px;margin:6px 0;padding:3px;border:2px solid #2b180e;background:#3e2517}
+.tab-btn{min-width:0;border:2px solid #704325;border-radius:2px;padding:8px 3px;background:linear-gradient(#edcf9a,#bd8750);color:#59361e;text-shadow:0 1px rgba(255,255,255,.5);font:900 8px Arial,sans-serif;white-space:nowrap}
+.tab-btn span{display:inline-grid;place-items:center;min-width:14px;height:14px;margin-left:2px;padding:0 2px;background:#664025;color:#fff0c9;font:800 8px Arial,sans-serif}
+.tab-btn.active{background:linear-gradient(#ffe8b5,#d29b56);border-color:#f5d18a;box-shadow:inset 0 0 0 1px #fff0c9}
+.tab-content{min-height:390px;overflow:auto;padding:2px 2px 6px}
+.subhead{display:flex;flex-direction:column;gap:2px;padding:5px 4px 8px;color:#fff1d0}
+.subhead strong{font:bold 14px Georgia,serif;color:#ffebbf;text-shadow:1px 1px #3b2315}
+.subhead small{font:bold 9px Arial,sans-serif;color:#e8c495}
+.building-list{display:flex;flex-direction:column;gap:4px}
+.building-row{display:grid;grid-template-columns:43px minmax(0,1fr) auto;align-items:center;gap:7px;min-height:67px;padding:5px 6px;border:3px solid #51301a;background:linear-gradient(180deg,#fff1d0,#e5c28a);box-shadow:inset 0 1px #fff9e7,0 2px 0 #2b1a10;transition:filter .12s,transform .12s}
+.building-row.affordable{border-color:#57361e;background:linear-gradient(180deg,#fff5d9,#efce8c)}
+.building-row.affordable:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.building-art{width:46px;height:46px;display:grid;place-items:center;border:2px solid #7a4b29;background:linear-gradient(145deg,#f9dfae,#d9a96b);color:#704121;padding:2px;box-shadow:inset 0 1px #fff2ce}
+.building-art img{width:100%;height:100%;display:block;object-fit:contain;filter:drop-shadow(0 2px 1px rgba(80,45,20,.32))}.building-art-fallback{font-size:26px}
+.building-main{min-width:0}
+.building-name{color:#4b2b18;font:bold 12px Georgia,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.building-description{color:#79512d;font:bold 8px Arial,sans-serif;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.building-meta{color:#7d4d22;font:800 7px Arial,sans-serif;margin-top:4px}
+.building-buy{min-width:73px;padding:6px 6px;border:2px solid #5b371d;border-radius:2px;background:linear-gradient(#d4b17a,#a77b48);color:#fff1d1;display:flex;flex-direction:column;align-items:center;gap:2px;font:900 9px Arial,sans-serif;text-shadow:1px 1px #56351c;box-shadow:inset 0 1px #fff0c9,0 2px 0 #402512}
+.building-buy strong{font:bold 11px Georgia,serif}
+.building-buy small{font:900 7px Arial,sans-serif;color:#ffe8bd}
+.building-buy.can-buy{background:linear-gradient(#91c94f,#4c942f);border-color:#30551e;color:#fff;text-shadow:1px 1px #315c22;box-shadow:inset 0 1px #d9ffad,0 2px 0 #31501f}
+.building-buy:disabled{opacity:.62;cursor:not-allowed;filter:grayscale(.45)}
+.upgrade-list{display:flex;flex-direction:column;gap:5px}
+.upgrade-row{display:grid;grid-template-columns:35px minmax(0,1fr) auto;align-items:center;gap:7px;min-height:57px;padding:6px;border:2px solid #59381f;background:linear-gradient(#f9e7c2,#e3c18b)}
+.upgrade-icon{display:grid;place-items:center;width:33px;height:33px;border:2px solid #80522d;background:#e7c894;color:#684122;font-size:18px}
+.upgrade-copy{min-width:0}.upgrade-name{color:#56331e;font:bold 11px Georgia,serif}.upgrade-desc{color:#795631;font:bold 8px Arial,sans-serif;margin-top:2px;line-height:1.3}
+.upgrade-price{border:2px solid #5a351c;background:linear-gradient(#d5b37d,#a77b49);color:#fff3d4;padding:7px 6px;min-width:58px;font:900 8px Arial,sans-serif;text-shadow:1px 1px #57371d}
+.upgrade-price.can-buy{background:linear-gradient(#91ca50,#4e9731);border-color:#315821;color:white}
+.upgrade-price:disabled{opacity:.58;cursor:not-allowed}
+.achievement-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.achievement-item{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:2px solid #634023;background:#e8d0a6;padding:4px;gap:4px}
+.achievement-item.unlocked{background:linear-gradient(#fff0bd,#d7a95f);border-color:#83501f;box-shadow:inset 0 1px #fff8df}
+.achievement-item .achievement-icon{font-size:20px;filter:grayscale(1);opacity:.35}.achievement-item.unlocked .achievement-icon{filter:none;opacity:1}
+.achievement-item strong{font:bold 8px Georgia,serif;color:#57351d;line-height:1.15}.achievement-item small{font:700 7px Arial,sans-serif;color:#825d37}
+.stats-list{display:flex;flex-direction:column;border-top:2px solid #9c7041}
+.stats-row{display:flex;justify-content:space-between;gap:8px;padding:8px 3px;border-bottom:1px solid #b58b57;color:#ffebc6;font:bold 9px Arial,sans-serif}
+.stats-row strong{color:#ffdd8a;font:bold 10px Georgia,serif;text-align:right}
+.data-actions{display:flex;gap:6px;margin-top:10px}.small-action{flex:1;border:2px solid #5a371e;background:#d7b27c;color:#503019;padding:7px 4px;font:900 8px Arial,sans-serif}
+.reset-action{border:0;background:transparent;color:#ffcf9c;text-decoration:underline;font:bold 8px Arial,sans-serif;margin-top:11px}
+.empty-state{border:2px dashed #9f7848;padding:18px 10px;text-align:center;color:#f7dfb3;background:rgba(255,242,212,.1);font:italic 11px Georgia,serif}
+.recipe-footer{display:flex;align-items:center;gap:7px;margin-top:auto;padding:8px 3px 2px;border-top:2px solid rgba(255,224,169,.25);color:#e9c99a;font:italic 9px Georgia,serif}
+.recipe-seal{display:grid;place-items:center;width:20px;height:20px;border:2px solid #724522;background:#d7a85f;color:#5a321a;font-size:12px}
+.bottom-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 4px 0;color:#ffe4b2}
+.footer-left,.footer-right{display:flex;align-items:center;gap:7px;font:800 8px Arial,sans-serif;letter-spacing:.07em}.tiny-star{color:#ffd36c;font-size:13px}.footer-divider{color:#c28b56}.footer-right{gap:12px}
+.prestige-btn{display:flex;align-items:center;gap:6px;padding:7px 9px;border:2px solid #3e2413;background:linear-gradient(#e3c17a,#a97840);color:#442714;font:900 9px Arial,sans-serif;box-shadow:inset 0 1px #fff1c8,0 2px 0 #1c120d}
+.prestige-btn small{font-size:7px}.prestige-btn:disabled{filter:grayscale(.8);opacity:.7}.prestige-btn:not(:disabled){background:linear-gradient(#fff1a7,#d49a3d)}
+.footer-note{color:#f3d5a5;font:800 7px Arial,sans-serif}
+.toast-stack{position:fixed;right:12px;bottom:12px;z-index:30;display:flex;flex-direction:column;gap:7px;pointer-events:none}
+.toast{min-width:220px;max-width:320px;padding:10px 13px;border:3px solid #28180f;background:linear-gradient(#80502c,#4a2b19);color:#fff0cc;box-shadow:0 4px 0 rgba(0,0,0,.35)}
+.toast strong{display:block;margin-bottom:3px;color:#ffdc8d;font:bold 13px Georgia,serif}.toast span{font:bold 9px Arial,sans-serif;color:#f4d8ac}
+.sugar-star{position:fixed;z-index:20;top:24%;right:31%;width:62px;height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:3px solid #7b4a1f;color:#74461d;background:radial-gradient(circle at 35% 25%,#fffbd0,#f7d16e 58%,#d99b42);box-shadow:0 0 0 6px rgba(246,204,107,.18),0 0 24px rgba(255,214,106,.8);animation:starFloat 1.2s ease-in-out infinite alternate}
+.sugar-star span{font-size:22px;line-height:20px}.sugar-star small{font:900 7px Arial,sans-serif;line-height:8px}
+@keyframes starFloat{to{transform:translateY(-7px) rotate(8deg)}}
+.modal{width:min(440px,calc(100vw - 28px));border:4px solid #3e2313;border-radius:3px;padding:0;background:#f7e6bf;color:#4b3329;box-shadow:0 25px 80px rgba(0,0,0,.4)}
+.modal::backdrop{background:rgba(12,21,32,.72)}.modal-inner{padding:25px;position:relative}.modal-close{position:absolute;right:11px;top:9px;width:29px;height:29px;border:2px solid #60381d;background:#d7ae72;color:#4c2b17;font-size:20px}
+.modal-kicker{color:#966c3e;font:900 8px Arial,sans-serif;letter-spacing:.13em}.modal h2{font:bold 26px Georgia,serif;margin:12px 0 5px;color:#4a2a18}.modal p{color:#775334;font:bold 11px/1.6 Arial,sans-serif;margin:0 0 16px}
+.setting-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #c9a36c}.setting-row span{display:flex;flex-direction:column;gap:3px}.setting-row strong{font:bold 12px Georgia,serif;color:#674837}.setting-row small{color:#8f704d;font:bold 9px Arial,sans-serif}.setting-row input{accent-color:#a66a30;width:18px;height:18px}
+.modal-actions{margin-top:15px}.primary-btn{border:2px solid #5a321b;background:linear-gradient(#d79b51,#a65e2e);color:#fff1d2;padding:10px 16px;font:900 9px Arial,sans-serif;box-shadow:inset 0 1px #ffe4af,0 2px #5a321b}
+.prestige-modal{text-align:center}.prestige-reward{color:#6e4d8c;font:bold 24px Georgia,serif;background:#e8d5ec;border:2px solid #a68bb2;padding:13px;margin:17px 0}
+.crumb{position:absolute;z-index:7;width:7px;height:7px;border:1px solid #512b17;border-radius:50%;background:#8c4c28;pointer-events:none;animation:crumbFly .72s ease-out forwards}
+@keyframes crumbFly{to{transform:translate(var(--dx),var(--dy)) scale(.15) rotate(140deg);opacity:0}}
+.click-number{position:absolute;z-index:8;color:#fff1b7;font:bold 18px Georgia,serif;text-shadow:2px 2px #512b19,-1px -1px #512b19;pointer-events:none;animation:numberRise .9s ease-out forwards;white-space:nowrap}
+@keyframes numberRise{to{transform:translateY(-48px) scale(1.15);opacity:0}}
+@media(max-width:900px){.game-grid{grid-template-columns:minmax(245px,.8fr) minmax(350px,1.2fr)}.recipe-panel{grid-column:1/-1}.recipe-panel .tab-content{min-height:0;max-height:500px}.building-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.upgrade-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.achievement-grid{grid-template-columns:repeat(6,1fr)}}
+@media(max-width:720px){
+ body{padding:6px 6px calc(10px + env(safe-area-inset-bottom))}.topbar{min-height:54px;padding:6px}.brand-stamp{width:34px;height:34px;font-size:18px}.brand-copy strong{font-size:16px}.brand-copy small{font-size:6px}.top-actions{gap:4px}.save-status{font-size:0;margin:0}.top-link{font-size:7px;padding:5px}.icon-btn{width:29px;min-height:29px}.news-ticker{min-height:33px;margin:5px 0}.ticker-label{font-size:7px}.news-ticker strong{font-size:10px}.game-grid{display:flex;flex-direction:column;gap:7px}.panel{border-width:3px}.bake-panel{padding:5px}.cookie-counter{padding:9px 2px 2px}.cookie-counter strong{font-size:27px}.cookie-counter span{font-size:12px}.cookie-stage{min-height:280px;max-height:340px}.big-cookie{width:min(78vw,300px)}.bake-mini-stats{padding:5px}.bake-footer{padding:6px 4px}.quote-line{font-size:9px}.workshop-panel,.recipe-panel{padding:5px}.floor-heading{padding:8px 7px}.floor-heading h2{font-size:20px}.production-world{min-height:160px;max-height:380px}.production-lane{min-height:67px}.lane-sprites{height:46px}.production-sprite{width:42px;height:43px}.recipe-panel{order:2}.workshop-panel{order:3}.store-heading h2{font-size:24px}.tab-row{grid-template-columns:.72fr 1.08fr .92fr .72fr}.tab-btn{font-size:7px;padding:7px 2px}.tab-content{min-height:0;max-height:560px}.building-list{display:flex}.building-row{min-height:62px;grid-template-columns:39px minmax(0,1fr) auto}.building-art{width:38px;height:38px}.building-buy{min-width:68px}.upgrade-list{display:flex}.achievement-grid{grid-template-columns:repeat(4,1fr)}.bottom-bar{flex-direction:column;align-items:flex-start;padding:8px 2px;gap:7px}.footer-left,.footer-right{font-size:7px}.footer-right{width:100%;justify-content:space-between}.footer-note{font-size:6px}.sugar-star{top:35%;right:8%;width:54px;height:54px}.toast-stack{left:8px;right:8px;bottom:8px}.toast{max-width:none;min-width:0}
+}
+@media(max-width:380px){.brand-copy small{display:none}.top-link{font-size:6px;padding:4px}.cookie-stage{min-height:250px}.building-row{grid-template-columns:34px minmax(0,1fr) 64px;gap:5px;padding:4px}.building-art{width:34px;height:34px}.building-name{font-size:10px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+/* Small production-floor details and larger readable shop labels. */
+.crumb-particles{position:absolute;inset:0;z-index:6;pointer-events:none;overflow:hidden}
+.building-name{font-size:13px}
+.building-description{font-size:9px}
+.building-meta{font-size:8px}
+.empty-oven{width:118px;height:118px;border-radius:4px;padding:12px;background:linear-gradient(#f4daa1,#bb7840);box-shadow:0 6px 0 #4d2c19,inset 0 2px #fff0c8}
+.empty-oven svg{display:block;width:100%;height:100%;filter:drop-shadow(2px 3px 0 rgba(50,27,15,.35))}
+.production-empty{position:relative;background:linear-gradient(180deg,#9bd1e7 0%,#d1e8e5 70%,#84a851 70%,#5b7c3a 100%);}
+.production-empty::before,.production-empty::after{content:"";position:absolute;z-index:0;left:-4%;right:-4%;height:58px;pointer-events:none;background:radial-gradient(ellipse at 10% 100%,#6b9957 0 42%,transparent 44%),radial-gradient(ellipse at 42% 100%,#7ba85f 0 45%,transparent 47%),radial-gradient(ellipse at 78% 100%,#638e4c 0 42%,transparent 44%)}
+.production-empty::before{bottom:42px;opacity:.65}.production-empty::after{bottom:0;height:38px;background:#668a43}
+.production-empty>*{position:relative;z-index:1}
+.production-empty strong{color:#fff7d9;text-shadow:2px 2px #53351c, -1px -1px #53351c;font-size:21px}
+.production-empty small{color:#fff4d7;text-shadow:1px 1px #4d351e;font-size:11px}
+.lane-extra{align-self:center;margin-left:auto;margin-right:8px;padding:4px 7px;border:2px solid #553019;background:#f5d394;color:#633718;font:bold 10px Georgia,serif}
+@media(max-width:720px){.building-name{font-size:11px}.building-description{font-size:8px}.building-meta{font-size:7px}.empty-oven{width:92px;height:92px}.production-empty strong{font-size:18px}}
+.production-lane:nth-child(3n + 2){background:linear-gradient(180deg,#9bbfe0 0%,#dce4d9 70%,#9a9b5b 71%,#6e763d 100%)}
+.production-lane:nth-child(3n){background:linear-gradient(180deg,#8ca9c8 0%,#c9d8ce 70%,#a78d55 71%,#77603b 100%)}
+.production-sprite.dormant{opacity:.42;filter:grayscale(1) drop-shadow(1px 2px 0 rgba(40,24,13,.4))}
+.lane-head small{font-size:7px}
+.building-art svg [stroke]{stroke-width:3px!important}
+@media(max-width:720px){.lane-head small{font-size:6px}}
+/* Each workshop shelf gets its own small painted landscape. */
+.production-lane[data-lane="crumbSprites"]{background:linear-gradient(180deg,#9dd8ed 0%,#e0efe0 68%,#9ab75a 69%,#5f843f 100%)}
+.production-lane[data-lane="hearthOvens"]{background:linear-gradient(180deg,#f6bd81 0%,#f4d8a2 68%,#b86a3b 69%,#753c28 100%)}
+.production-lane[data-lane="sprinkleCarts"]{background:linear-gradient(180deg,#d8c0eb 0%,#f3dbed 68%,#c77d9a 69%,#8d526d 100%)}
+.production-lane[data-lane="cookieOrchards"]{background:linear-gradient(180deg,#a8d88c 0%,#e0edb8 68%,#82a949 69%,#4d7436 100%)}
+.production-lane[data-lane="cocoaQuarries"]{background:linear-gradient(180deg,#a6b0bd 0%,#d7c7ae 68%,#9a7354 69%,#5c4535 100%)}
+.production-lane[data-lane="caramelLabs"]{background:linear-gradient(180deg,#9edbd5 0%,#e3f0d7 68%,#9aa45a 69%,#5e7647 100%)}
+.production-lane[data-lane="moonBakeries"]{background:linear-gradient(180deg,#334b78 0%,#7d86ac 68%,#77718d 69%,#3e4666 100%)}
+.production-lane[data-lane="nebulaMills"]{background:linear-gradient(180deg,#4c3f83 0%,#ab7eb1 68%,#8765a1 69%,#44396f 100%)}
+.production-lane[data-lane="dreamConveyors"]{background:linear-gradient(180deg,#a8a0d4 0%,#e4d7e8 68%,#b89bbd 69%,#79648c 100%)}
+.production-lane[data-lane="starFoundries"]{background:linear-gradient(180deg,#e7a05a 0%,#f3d09a 68%,#a75e3b 69%,#623c2b 100%)}
+.production-lane[data-lane="moonBakeries"] .lane-head,.production-lane[data-lane="nebulaMills"] .lane-head,.production-lane[data-lane="starFoundries"] .lane-head{background:rgba(38,28,55,.82)}
+.brand-stamp{overflow:hidden;padding:3px}.brand-stamp img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 1px 1px rgba(45,24,12,.45))}
+.production-lane{min-height:64px}
+.lane-sprites{height:42px}
+.production-sprite{width:38px;height:40px}
+@media(max-width:720px){.production-lane{min-height:64px}.lane-sprites{height:41px}.production-sprite{width:38px;height:39px}}
+
+/* Compact language selector */
+.language-switch{display:flex;align-items:center;gap:4px;padding:3px 5px;border:2px solid #392112;background:linear-gradient(#8a552e,#62381f);color:#ffe0a6;font:900 8px Arial,sans-serif;letter-spacing:.08em;box-shadow:inset 0 1px rgba(255,255,255,.18),0 2px #24150e}
+.language-switch select{min-width:42px;padding:5px 16px 5px 6px;border:1px solid #4d2b18;background:#f5dfb6;color:#4d2b18;font:900 10px Arial,sans-serif;cursor:pointer}
+@media(max-width:720px){.language-switch{gap:2px;padding:2px 3px;font-size:6px}.language-switch select{min-width:36px;padding:4px 12px 4px 4px;font-size:9px}}
+
+/* Poki desktop viewport: keep the game inside a proportional 16:9 canvas. */
+@media (min-width: 721px) {
+  html, body { width:100%; height:100%; min-height:100%; }
+  body {
+    display:grid;
+    place-items:center;
+    height:100dvh;
+    min-height:100dvh;
+    padding:0;
+    overflow:hidden;
+  }
+  .app-shell {
+    width:min(100vw, calc(100dvh * 16 / 9));
+    height:min(100dvh, calc(100vw * 9 / 16));
+    max-width:none;
+    aspect-ratio:16 / 9;
+    display:grid;
+    grid-template-rows:auto auto minmax(0, 1fr) auto;
+    overflow:hidden;
+    margin:0 auto;
+  }
+  .game-grid { min-height:0; overflow:hidden; }
+  .panel { min-height:0; }
+  .bake-panel, .workshop-panel, .recipe-panel { min-height:0; }
+  .cookie-stage { min-height:0; max-height:none; }
+  .production-world { min-height:0; max-height:none; }
+  .tab-content { min-height:0; max-height:none; }
+  .building-list, .upgrade-list, .achievement-grid, .stats-list { min-height:0; overflow-y:auto; }
+  .bottom-bar { min-height:36px; }
+}
+
+@media (min-width: 721px) and (max-width: 900px) {
+  .app-shell { grid-template-rows:auto auto minmax(0, 1fr) auto; }
+  .topbar { gap:5px; padding:5px; }
+  .brand-copy strong { font-size:17px; }
+  .brand-copy small { font-size:6px; }
+  .top-actions { gap:3px; }
+  .top-link { padding:5px 6px; font-size:7px; }
+  .icon-btn { width:29px; min-height:29px; }
+  .game-grid { grid-template-columns:minmax(210px,.8fr) minmax(270px,1.2fr); }
+  .recipe-panel { grid-column:1/-1; }
+  .recipe-panel .tab-content { min-height:0; max-height:34dvh; }
+  .building-list, .upgrade-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .cookie-stage { min-height:200px; }
+  .production-world { min-height:0; }
+}
+
+@media (max-width: 720px) {
+  html, body { height:auto; min-height:100%; }
+  body { min-height:100dvh; overflow-x:hidden; overflow-y:auto; }
+  .app-shell { width:100%; max-width:none; height:auto; min-height:100dvh; aspect-ratio:auto; display:block; overflow:visible; }
+}
+
+@media (min-width:721px) and (max-width:900px) and (orientation:portrait) {
+  body { display:block; height:auto; min-height:100dvh; overflow-y:auto; padding:6px; }
+  .app-shell { width:100%; height:auto; min-height:100dvh; aspect-ratio:auto; display:block; overflow:visible; }
+  .game-grid { display:flex; flex-direction:column; overflow:visible; }
+  .recipe-panel { order:2; }
+  .workshop-panel { order:3; }
+  .recipe-panel .tab-content { max-height:50dvh; }
+}
+html, body { overscroll-behavior: contain; }
+.production-world, .tab-content { -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+
+/* Robust responsive layout patch: keep the cookie fully visible and let long
+   shop/production lists use the page scroll on narrow screens. */
+@media (min-width: 721px) {
+  .game-grid { grid-template-columns: minmax(290px, .82fr) minmax(470px, 1.28fr) minmax(330px, .95fr); }
+  .bake-panel { min-width: 0; }
+  .cookie-stage { flex: 1 1 auto; min-height: 260px; }
+  .big-cookie { width: min(74%, 350px); max-width: 350px; }
+  .recipe-panel { min-height: 0; }
+  .recipe-panel .tab-content { min-height: 0; overflow-y: auto; }
+  .building-list { min-height: 0; }
+}
+
+@media (max-width: 720px) {
+  body { overflow-x: hidden; overflow-y: auto; }
+  .app-shell { display: block; width: 100%; height: auto; min-height: 0; overflow: visible; }
+  .game-grid { display: block !important; width: 100%; overflow: visible; }
+  .game-grid > .panel { width: 100%; min-width: 0; min-height: 0; overflow: visible; margin: 0 0 7px; }
+  .bake-panel { display: block; }
+  .cookie-counter { padding-top: 10px; }
+  .cookie-stage { height: min(78vw, 330px); min-height: 260px; max-height: 330px; flex: none; overflow: hidden; }
+  .big-cookie { width: min(72vw, 285px); max-width: 285px; }
+  .bake-mini-stats, .bake-footer, .quote-line { position: relative; z-index: 2; }
+  .workshop-panel { display: block; }
+  .production-world { max-height: none; min-height: 0; overflow: visible; }
+  .production-lane { min-height: 67px; }
+  .recipe-panel { display: flex; }
+  .recipe-panel .tab-content { max-height: none; min-height: 0; overflow: visible; }
+  .building-list { overflow: visible; }
+  .building-row { min-height: 68px; }
+  .bottom-bar { position: relative; }
+}
+
+@media (min-width: 721px) and (max-width: 1000px) {
+  .game-grid { grid-template-columns: minmax(250px, .9fr) minmax(390px, 1.4fr); }
+  .recipe-panel { grid-column: 1 / -1; }
+  .recipe-panel .tab-content { max-height: 45dvh; }
+}
+
+
+/* =============================================================
+   FINAL RESPONSIVE LAYOUT
+   Desktop: true 16:9 three-column composition.
+   Phone: landscape is the playable layout; portrait shows a rotate hint.
+   ============================================================= */
+.rotate-notice{display:none}
+
+@media (min-width:901px){
+  html,body{height:100%;min-height:100%;overflow:hidden}
+  body{padding:0;display:grid;place-items:center}
+  .app-shell{
+    width:min(100vw,calc(100dvh * 16 / 9));
+    height:min(100dvh,calc(100vw * 9 / 16));
+    aspect-ratio:16/9;
+    max-width:none;
+    overflow:hidden;
+    display:grid;
+    grid-template-rows:auto auto minmax(0,1fr) auto;
+  }
+  .topbar{min-height:54px;padding:7px 10px}
+  .brand-copy strong{font-size:21px}
+  .news-ticker{min-height:34px;margin:5px 0;padding:5px 10px}
+  .news-ticker strong{font-size:12px}
+  .game-grid{
+    min-height:0;
+    overflow:hidden;
+    grid-template-columns:minmax(280px,.82fr) minmax(420px,1.3fr) minmax(320px,.9fr);
+    gap:6px;
+  }
+  .panel{min-height:0}
+  .bake-panel,.workshop-panel,.recipe-panel{min-height:0;overflow:hidden}
+  .cookie-counter{padding:9px 4px 3px}
+  .cookie-counter strong{font-size:clamp(22px,2.1vw,32px)}
+  .cookie-counter span{font-size:12px}
+  .cookie-stage{min-height:0;max-height:none;flex:1 1 auto}
+  .big-cookie{width:min(72%,360px);max-width:360px}
+  .bake-mini-stats{padding:5px}
+  .bake-footer{padding:5px 4px}
+  .quote-line{font-size:8px;padding:5px}
+  .floor-heading{padding:7px 8px 6px}
+  .floor-heading h2{font-size:20px}
+  .floor-heading p{font-size:9px}
+  .production-world{min-height:0;max-height:none;flex:1 1 auto;overflow-y:auto}
+  .production-lane{min-height:63px}
+  .lane-sprites{height:41px}
+  .production-sprite{width:37px;height:39px}
+  .recipe-panel{padding:6px}
+  .store-heading{padding:6px 8px 8px}
+  .store-heading h2{font-size:24px}
+  .tab-row{margin:4px 0;padding:2px}
+  .tab-btn{padding:6px 3px;font-size:7px}
+  .recipe-panel .tab-content{min-height:0;max-height:none;flex:1 1 auto;overflow-y:auto}
+  .subhead{padding:4px 3px 6px}
+  .subhead strong{font-size:12px}
+  .subhead small{font-size:8px}
+  .building-list{overflow:visible}
+  .building-row{min-height:59px;grid-template-columns:40px minmax(0,1fr) 74px;gap:6px;padding:4px 5px}
+  .building-art{width:40px;height:40px}
+  .building-name{font-size:12px;line-height:1.05}
+  .building-description{font-size:8px;line-height:1.15;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .building-meta{font-size:7px;margin-top:3px}
+  .building-buy{min-width:74px;padding:5px 4px;font-size:8px}
+  .building-buy strong{font-size:10px}
+  .building-buy small{font-size:6px}
+  .upgrade-row{min-height:52px;padding:5px}
+  .upgrade-name{font-size:10px}
+  .upgrade-desc{font-size:7px}
+  .upgrade-price{min-width:54px;padding:6px 4px;font-size:7px}
+  .achievement-grid{grid-template-columns:repeat(4,1fr)}
+  .stats-row{padding:6px 3px;font-size:8px}
+  .stats-row strong{font-size:9px}
+  .recipe-footer{padding:5px 3px 1px;font-size:8px}
+  .bottom-bar{min-height:34px;padding:6px 3px 0}
+  .prestige-btn{padding:6px 8px;font-size:8px}
+  .footer-note{font-size:6px}
+}
+
+/* Phone/tablet landscape: rotate the device and keep the full game on one screen. */
+@media (max-width:900px) and (orientation:landscape){
+  html,body{width:100%;height:100%;min-height:100%;overflow:hidden}
+  body{padding:0;display:grid;place-items:center}
+  .app-shell{
+    width:100vw;height:100dvh;max-width:none;aspect-ratio:auto;overflow:hidden;
+    display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;
+  }
+  .topbar{min-height:42px;padding:4px 7px}
+  .brand-stamp{width:30px;height:30px;font-size:15px}
+  .brand-copy strong{font-size:15px}
+  .brand-copy small{font-size:5px}
+  .top-actions{gap:3px}
+  .top-link{font-size:6px;padding:4px 5px}
+  .icon-btn{width:27px;min-height:27px;font-size:14px}
+  .language-switch{padding:2px 3px}
+  .language-switch select{min-width:32px;padding:3px 10px 3px 4px;font-size:8px}
+  .news-ticker{min-height:27px;margin:3px 0;padding:4px 7px}
+  .ticker-label{font-size:6px;padding:3px 5px}
+  .news-ticker strong{font-size:8px}
+  .game-grid{min-height:0;overflow:hidden;grid-template-columns:minmax(185px,.78fr) minmax(290px,1.2fr) minmax(235px,.9fr);gap:4px}
+  .panel{min-height:0;border-width:2px}
+  .bake-panel,.workshop-panel,.recipe-panel{min-height:0;overflow:hidden;padding:4px}
+  .panel-kicker{min-height:22px;padding:3px 5px;font-size:6px}
+  .chapter-mark{font-size:6px}
+  .cookie-counter{padding:4px 2px 1px;gap:1px}
+  .cookie-counter strong{font-size:18px}
+  .cookie-counter span{font-size:8px}
+  .cookie-stage{min-height:0;max-height:none;flex:1 1 auto;margin:0 -2px}
+  .big-cookie{width:min(64%,250px);max-width:250px}
+  .click-hint{font-size:6px;bottom:4%}
+  .click-hint span{font-size:11px}
+  .bake-mini-stats{padding:3px;gap:3px}
+  .bake-mini-stats>div{padding:3px 4px}
+  .bake-mini-stats small{font-size:6px}
+  .bake-mini-stats strong{font-size:8px}
+  .bake-footer{padding:3px}
+  .tap-icon,.streak-flame{width:19px;height:19px;font-size:11px}
+  .bake-footer small{font-size:6px}
+  .bake-footer strong{font-size:8px}
+  .quote-line{font-size:6px;padding:3px}
+  .floor-heading{padding:4px 5px}
+  .floor-heading h2{font-size:13px}
+  .floor-heading p{font-size:7px;margin-top:1px}
+  .production-world{min-height:0;max-height:none;overflow-y:auto;flex:1 1 auto;padding:2px}
+  .production-lane{min-height:49px}
+  .lane-head{padding:2px 4px;font-size:7px}
+  .lane-head small{font-size:5px}
+  .lane-sprites{height:31px}
+  .production-sprite{width:29px;height:30px}
+  .workshop-note{margin-top:3px;padding:3px 4px;font-size:6px}
+  .store-heading{padding:4px 5px 5px}
+  .store-overline{font-size:6px}
+  .store-heading h2{font-size:16px}
+  .buy-quantity{font-size:6px}
+  .buy-quantity select{max-width:55px;padding:3px;font-size:8px}
+  .tab-row{margin:3px 0 2px;padding:2px;gap:2px}
+  .tab-btn{padding:4px 2px;font-size:6px}
+  .tab-btn span{min-width:11px;height:11px;font-size:6px}
+  .recipe-panel .tab-content{min-height:0;max-height:none;flex:1 1 auto;overflow-y:auto}
+  .subhead{padding:3px 3px 4px}
+  .subhead strong{font-size:9px}
+  .subhead small{font-size:6px}
+  .building-list{gap:3px}
+  .building-row{min-height:48px;grid-template-columns:31px minmax(0,1fr) 58px;gap:4px;padding:3px}
+  .building-art{width:31px;height:31px}
+  .building-name{font-size:8px;line-height:1.05}
+  .building-description{font-size:6px;line-height:1.1;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:1px}
+  .building-meta{font-size:5px;margin-top:2px}
+  .building-buy{min-width:58px;padding:3px 2px;font-size:6px}
+  .building-buy strong{font-size:8px}
+  .building-buy small{font-size:5px}
+  .upgrade-row{min-height:42px;grid-template-columns:27px minmax(0,1fr) auto;gap:4px;padding:3px}
+  .upgrade-icon{width:25px;height:25px;font-size:13px}
+  .upgrade-name{font-size:8px}.upgrade-desc{font-size:6px}.upgrade-price{min-width:45px;padding:4px 2px;font-size:6px}
+  .achievement-grid{grid-template-columns:repeat(4,1fr);gap:3px}
+  .achievement-item{padding:2px;gap:2px}.achievement-item .achievement-icon{font-size:13px}.achievement-item strong{font-size:6px}.achievement-item small{font-size:5px}
+  .bottom-bar{min-height:24px;padding:3px 2px 0;font-size:6px}
+  .footer-left,.footer-right{font-size:5px;gap:4px}.footer-note{font-size:5px}
+  .prestige-btn{padding:4px 5px;font-size:6px}
+}
+
+/* Portrait phones: ask for landscape instead of squeezing the desktop game into a tiny column. */
+@media (max-width:720px) and (orientation:portrait){
+  body{overflow:hidden!important;background:#143653}
+  .app-shell{display:none!important}
+  .rotate-notice{position:fixed;inset:0;z-index:999;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(circle at 50% 30%,#3e80af 0,#173b5b 70%);color:#fff3d2}
+  .rotate-card{width:min(92vw,360px);padding:24px 20px;text-align:center;border:4px solid #2d190f;border-radius:6px;background:linear-gradient(180deg,#c9894c,#704020);box-shadow:0 6px 0 #1b100b,inset 0 2px rgba(255,235,187,.5)}
+  .rotate-icon{font:900 48px/1 Georgia,serif;color:#ffdd7a;text-shadow:3px 3px #4a2a16;margin-bottom:12px;animation:rotatePulse 1.4s ease-in-out infinite}
+  .rotate-card strong{display:block;font:900 16px/1.1 Arial,sans-serif;letter-spacing:.08em;text-shadow:2px 2px #4a2a16}
+  .rotate-card span{display:block;margin-top:10px;font:700 11px/1.45 Arial,sans-serif;color:#ffe8b8}
+}
+@keyframes rotatePulse{0%,100%{transform:rotate(0deg) scale(1)}50%{transform:rotate(10deg) scale(1.05)}}
+
+/* =============================================================
+   FINAL CLEAN LAYOUT RESET
+   Geometry only. Keep existing colors, assets, typography, and UI.
+   ============================================================= */
+
+/* Desktop / large laptop: one stable 16:9 canvas, three columns. */
+@media (min-width: 1101px){
+  html,body{width:100%;height:100%;min-height:100%;overflow:hidden}
+  body{padding:0;display:grid;place-items:center}
+  .app-shell{
+    width:min(100vw, calc(100dvh * 16 / 9));
+    height:min(100dvh, calc(100vw * 9 / 16));
+    aspect-ratio:16 / 9;
+    max-width:none;
+    display:grid;
+    grid-template-rows:auto auto minmax(0,1fr) auto;
+    overflow:hidden;
+  }
+  .game-grid{
+    min-width:0;
+    min-height:0;
+    overflow:hidden;
+    display:grid;
+    grid-template-columns:minmax(0,.92fr) minmax(0,1.42fr) minmax(0,.96fr);
+    gap:7px;
+  }
+  .game-grid > *{min-width:0;min-height:0}
+  .bake-panel,.workshop-panel,.recipe-panel{min-width:0;min-height:0;overflow:hidden}
+  .cookie-stage{min-width:0;min-height:0;flex:1 1 auto;overflow:hidden}
+  .big-cookie{width:min(72%,360px);max-width:360px}
+  .production-world{min-width:0;min-height:0;flex:1 1 auto;overflow-y:auto;overflow-x:hidden}
+  .recipe-panel{display:flex;flex-direction:column}
+  .recipe-panel .tab-content{min-height:0;flex:1 1 auto;overflow-y:auto;overflow-x:hidden}
+  .building-list,.upgrade-list,.achievement-grid,.stats-list{min-width:0;max-width:100%}
+  .building-row{min-width:0;grid-template-columns:40px minmax(0,1fr) 78px}
+  .building-copy{min-width:0}
+  .building-name,.building-description,.building-meta{min-width:0;max-width:100%}
+  .building-description{overflow:hidden;text-overflow:ellipsis}
+}
+
+/* Medium desktop / laptop: still three columns, but everything scales by width. */
+@media (min-width: 901px) and (max-width: 1100px){
+  html,body{width:100%;height:100%;min-height:100%;overflow:hidden}
+  body{padding:0;display:grid;place-items:center}
+  .app-shell{
+    width:min(100vw, calc(100dvh * 16 / 9));
+    height:min(100dvh, calc(100vw * 9 / 16));
+    aspect-ratio:16 / 9;
+    max-width:none;
+    display:grid;
+    grid-template-rows:auto auto minmax(0,1fr) auto;
+    overflow:hidden;
+  }
+  .game-grid{
+    min-width:0;min-height:0;overflow:hidden;
+    display:grid;
+    grid-template-columns:minmax(0,.9fr) minmax(0,1.35fr) minmax(0,.9fr);
+    gap:5px;
+  }
+  .game-grid > *{min-width:0;min-height:0}
+  .bake-panel,.workshop-panel,.recipe-panel{min-width:0;min-height:0;overflow:hidden}
+  .cookie-stage{min-height:0;flex:1 1 auto;overflow:hidden}
+  .big-cookie{width:min(68%,280px);max-width:280px}
+  .production-world{min-height:0;flex:1 1 auto;overflow-y:auto;overflow-x:hidden}
+  .recipe-panel{display:flex;flex-direction:column}
+  .recipe-panel .tab-content{min-height:0;flex:1 1 auto;overflow-y:auto;overflow-x:hidden}
+  .building-row{grid-template-columns:36px minmax(0,1fr) 68px;min-height:54px;gap:5px;padding:4px}
+  .building-art{width:36px;height:36px}
+  .building-name{font-size:11px}
+  .building-description{font-size:7px;line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .building-meta{font-size:6px}
+  .building-buy{min-width:68px;padding:4px 3px}
+  .building-buy strong{font-size:9px}
+  .building-buy small{font-size:6px}
+}
+
+/* Phone landscape / small tablet: compact three-column composition. */
+@media (max-width: 900px) and (orientation:landscape){
+  html,body{width:100%;height:100%;min-height:100%;overflow:hidden}
+  body{padding:0;display:grid;place-items:center}
+  .app-shell{width:100vw;height:100dvh;max-width:none;aspect-ratio:auto;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;overflow:hidden}
+  .game-grid{min-width:0;min-height:0;overflow:hidden;display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.28fr) minmax(0,.9fr);gap:4px}
+  .game-grid > *{min-width:0;min-height:0;overflow:hidden}
+  .cookie-stage{min-height:0;flex:1 1 auto;overflow:hidden}
+  .big-cookie{width:min(62%,220px);max-width:220px}
+  .production-world{min-height:0;flex:1 1 auto;overflow-y:auto;overflow-x:hidden}
+  .recipe-panel{display:flex;flex-direction:column}
+  .recipe-panel .tab-content{min-height:0;flex:1 1 auto;overflow-y:auto;overflow-x:hidden}
+  .building-row{grid-template-columns:28px minmax(0,1fr) 56px;min-height:44px;gap:4px;padding:3px}
+  .building-art{width:28px;height:28px}
+  .building-name{font-size:8px}
+  .building-description{font-size:5px;line-height:1.1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .building-meta{font-size:5px;margin-top:1px}
+  .building-buy{min-width:56px;padding:3px 2px;font-size:5px}
+  .building-buy strong{font-size:7px}
+  .building-buy small{font-size:5px}
+}
+
+/* Phone portrait: keep the existing rotate notice; never squeeze the game. */
+@media (max-width:720px) and (orientation:portrait){
+  body{overflow:hidden!important}
+  .app-shell{display:none!important}
+  .rotate-notice{display:flex}
+}
+
+/* FINAL DESKTOP PANEL GEOMETRY
+   The three existing panels share the full game-grid height. Long lists scroll
+   inside their own panel instead of forcing the entire grid taller and clipping
+   the other columns. No visual styling is changed. */
+@media (min-width: 901px) {
+  .app-shell {
+    min-height: 0;
+  }
+  .game-grid {
+    min-height: 0 !important;
+    height: 100%;
+    align-items: stretch;
+    overflow: hidden;
+  }
+  .game-grid > .panel {
+    min-height: 0 !important;
+    height: 100%;
+  }
+
+  .bake-panel {
+    display: flex;
+    flex-direction: column;
+    min-height: 0 !important;
+    overflow: hidden;
+  }
+  .bake-panel .cookie-stage {
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: none;
+    overflow: hidden;
+  }
+
+  .workshop-panel {
+    display: flex;
+    flex-direction: column;
+    min-height: 0 !important;
+    overflow: hidden;
+  }
+  .workshop-panel .production-world {
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: none;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  .recipe-panel {
+    display: flex;
+    flex-direction: column;
+    min-height: 0 !important;
+    overflow: hidden;
+  }
+  .recipe-panel .tab-content {
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: none;
+    overflow: hidden;
+  }
+  .recipe-panel .building-list,
+  .recipe-panel .upgrade-list,
+  .recipe-panel .achievement-grid,
+  .recipe-panel .stats-list {
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+  .recipe-panel .building-list {
+    flex: 1 1 auto;
+  }
+  .recipe-panel .recipe-footer {
+    flex: 0 0 auto;
+  }
+}
+
+/* LAST LAYOUT FIX — desktop grid owns the height; panels never do.
+   Existing visual styling is preserved. */
+@media (min-width: 901px) {
+  .app-shell {
+    height: min(100dvh, calc(100vw * 9 / 16)) !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+    display: grid !important;
+    grid-template-rows: auto auto minmax(0, 1fr) auto !important;
+  }
+
+  .game-grid {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: hidden !important;
+    align-self: stretch !important;
+    grid-template-columns: minmax(0, .92fr) minmax(0, 1.42fr) minmax(0, .96fr) !important;
+    gap: 7px !important;
+  }
+
+  .game-grid > .bake-panel,
+  .game-grid > .workshop-panel,
+  .game-grid > .recipe-panel {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+  }
+
+  .bake-panel,
+  .workshop-panel,
+  .recipe-panel {
+    overflow: hidden !important;
+  }
+
+  .bake-panel .cookie-stage {
+    flex: 1 1 0 !important;
+    min-height: 0 !important;
+    max-height: none !important;
+  }
+
+  .workshop-panel .production-world {
+    flex: 1 1 0 !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+  }
+
+  .recipe-panel {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  .recipe-panel > .tab-content {
+    display: flex !important;
+    flex-direction: column !important;
+    flex: 1 1 0 !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: hidden !important;
+  }
+
+  .recipe-panel > .tab-content[hidden] {
+    display: none !important;
+  }
+
+  .recipe-panel .subhead {
+    flex: 0 0 auto !important;
+  }
+
+  .recipe-panel .building-list,
+  .recipe-panel .upgrade-list,
+  .recipe-panel .achievement-grid,
+  .recipe-panel .stats-list {
+    flex: 1 1 0 !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+  }
+
+  .recipe-panel .recipe-footer {
+    flex: 0 0 auto !important;
+  }
+}
+
+/* Medium desktop: same three-column rule; only dimensions change. */
+@media (min-width: 901px) and (max-width: 1200px) {
+  .game-grid {
+    grid-template-columns: minmax(245px, .86fr) minmax(360px, 1.25fr) minmax(275px, .9fr) !important;
+    gap: 5px !important;
+  }
+
+  .building-row {
+    grid-template-columns: 35px minmax(0, 1fr) 64px !important;
+    min-height: 53px !important;
+    gap: 5px !important;
+    padding: 4px !important;
+  }
+
+  .building-art {
+    width: 35px !important;
+    height: 35px !important;
+  }
+
+  .building-buy {
+    min-width: 64px !important;
+    padding: 4px 3px !important;
+  }
+}
+
+/*  FINAL SMALL-LANDSCAPE GRID FIX
+    Keep the existing visual design. Only correct the column geometry so
+    836x470 and 640x360 can actually show all three existing panels. */
+@media (min-width: 721px) and (max-width: 900px) and (orientation: landscape) {
+  .app-shell { width:100vw !important; height:100dvh !important; }
+  .game-grid {
+    display:grid !important;
+    grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr) minmax(0,.90fr) !important;
+    grid-template-rows:minmax(0,1fr) !important;
+    gap:4px !important;
+    min-width:0 !important;
+    width:100% !important;
+    height:100% !important;
+    overflow:hidden !important;
+  }
+  .game-grid > .recipe-panel {
+    grid-column:auto !important;
+    grid-row:auto !important;
+    min-width:0 !important;
+    width:auto !important;
+  }
+  .game-grid > .bake-panel,
+  .game-grid > .workshop-panel,
+  .game-grid > .recipe-panel {
+    min-width:0 !important;
+    max-width:none !important;
+  }
+  .recipe-panel .tab-content,
+  .recipe-panel .store-view,
+  .recipe-panel .building-list,
+  .recipe-panel .upgrade-list,
+  .recipe-panel .achievement-grid,
+  .recipe-panel .stats-list,
+  .production-world {
+    min-width:0 !important;
+    max-width:100% !important;
+  }
+}
+
+@media (max-width:720px) and (orientation: landscape) {
+  .game-grid {
+    display:grid !important;
+    grid-template-columns:minmax(0,.80fr) minmax(0,1.18fr) minmax(0,.92fr) !important;
+    grid-template-rows:minmax(0,1fr) !important;
+    gap:3px !important;
+    width:100% !important;
+    height:100% !important;
+    min-width:0 !important;
+    overflow:hidden !important;
+  }
+  .game-grid > .recipe-panel {
+    grid-column:auto !important;
+    grid-row:auto !important;
+  }
+  .game-grid > .bake-panel,
+  .game-grid > .workshop-panel,
+  .game-grid > .recipe-panel {
+    min-width:0 !important;
+    width:auto !important;
+    max-width:none !important;
+  }
+  .panel-kicker { overflow:hidden; }
+  .panel-kicker > span:first-child,
+  .floor-heading h2,
+  .store-heading h2,
+  .store-overline,
+  .subhead strong,
+  .subhead small,
+  .building-name,
+  .building-description,
+  .building-meta {
+    max-width:100%;
+    min-width:0;
+  }
+}
+
+/* FINAL 836/640 LANDSCAPE FIX — geometry only */
+@media (min-width: 721px) and (max-width: 900px) and (orientation: landscape){
+  .app-shell{grid-template-rows:auto minmax(0,1fr) auto !important;height:100dvh !important;}
+  .topbar{min-height:38px !important;padding:3px 6px !important}
+  .news-ticker{min-height:24px !important;margin:2px 0 !important;padding:3px 6px !important}
+  .game-grid{
+    grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr) minmax(0,1.02fr) !important;
+    grid-template-rows:minmax(0,1fr) !important;
+    gap:4px !important;
+    height:100% !important;
+  }
+  .game-grid > *{min-width:0 !important;min-height:0 !important}
+  .bake-panel,.workshop-panel,.recipe-panel{min-height:0 !important;height:100% !important}
+  .bake-panel{display:grid !important;grid-template-rows:auto auto minmax(0,1fr) auto auto !important;padding:4px !important}
+  .cookie-stage{min-height:0 !important;max-height:none !important;margin:0 !important;place-items:center !important;padding:0 6px !important}
+  .big-cookie{width:min(72%,170px) !important;max-width:170px !important}
+  .bake-mini-stats{padding:3px !important}
+  .bake-footer{padding:3px !important}
+  .quote-line{margin-top:3px !important;padding:3px 5px !important;font-size:6px !important}
+
+  .workshop-panel{display:flex !important;flex-direction:column !important}
+  .production-world{min-height:0 !important;max-height:none !important;flex:1 1 auto !important;overflow-y:auto !important}
+  .production-lane{min-height:44px !important}
+  .lane-sprites{height:27px !important}
+  .production-sprite{width:26px !important;height:27px !important}
+
+  .recipe-panel{display:flex !important;flex-direction:column !important}
+  .recipe-panel .tab-content{min-height:0 !important;max-height:none !important;flex:1 1 auto !important;overflow:hidden !important}
+  .recipe-panel .store-view{min-height:0 !important;display:flex !important;flex-direction:column !important}
+  .recipe-panel .building-list{min-height:0 !important;flex:1 1 auto !important;overflow-y:auto !important}
+  .store-heading h2{font-size:15px !important}
+  .store-overline{font-size:5px !important}
+  .subhead{padding:2px 3px 3px !important}
+  .subhead strong{font-size:8px !important}
+  .subhead small{font-size:5px !important}
+  .building-list{gap:2px !important}
+  .building-row{
+    min-height:46px !important;
+    grid-template-columns:29px minmax(0,1fr) 58px !important;
+    gap:3px !important;
+    padding:3px !important;
+  }
+  .building-art{width:29px !important;height:29px !important}
+  .building-name{font-size:8px !important;line-height:1.05 !important}
+  .building-description{font-size:7px !important;line-height:1.12 !important;display:-webkit-box !important;-webkit-box-orient:vertical !important;-webkit-line-clamp:2 !important;overflow:hidden !important}
+  .building-meta{font-size:5.5px !important;margin-top:1px !important}
+  .building-buy{min-width:58px !important;padding:3px 2px !important;font-size:5px !important}
+  .building-buy strong{font-size:7px !important}
+  .building-buy small{font-size:5px !important}
+}
+
+@media (max-width: 720px) and (orientation: landscape){
+  .app-shell{grid-template-rows:34px 22px minmax(0,1fr) 20px !important;height:100dvh !important}
+  .topbar{min-height:34px !important;padding:2px 4px !important}
+  .brand-stamp{width:24px !important;height:24px !important;font-size:12px !important}
+  .brand-copy strong{font-size:12px !important}
+  .brand-copy small{font-size:4px !important}
+  .news-ticker{min-height:22px !important;margin:1px 0 !important;padding:2px 4px !important}
+  .news-ticker strong{font-size:7px !important}
+  .game-grid{
+    grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr) minmax(0,1fr) !important;
+    gap:3px !important;
+    height:100% !important;
+  }
+  .panel{border-width:2px !important}
+  .bake-panel{display:grid !important;grid-template-rows:18px 34px minmax(0,1fr) 30px 18px !important;padding:2px !important}
+  .panel-kicker{min-height:18px !important;padding:2px 3px !important;font-size:5px !important}
+  .cookie-counter{padding:2px !important;gap:0 !important}
+  .cookie-counter strong{font-size:13px !important;line-height:1 !important}
+  .cookie-counter span{font-size:6px !important}
+  .cookie-stage{min-height:0 !important;max-height:none !important;margin:0 !important;padding:2px !important;place-items:center !important;overflow:hidden !important}
+  .big-cookie{width:min(76%,110px) !important;max-width:110px !important;align-self:center !important;justify-self:center !important}
+  .click-hint{font-size:5px !important;bottom:2% !important}
+  .click-hint span{font-size:8px !important}
+  .bake-mini-stats{padding:2px !important;gap:2px !important}
+  .bake-mini-stats>div{padding:2px 3px !important}
+  .bake-mini-stats small{font-size:4px !important}
+  .bake-mini-stats strong{font-size:6px !important}
+  .bake-footer{padding:2px !important}
+  .tap-icon,.streak-flame{width:16px !important;height:16px !important;font-size:9px !important}
+  .bake-footer small{font-size:4px !important}.bake-footer strong{font-size:6px !important}
+  .quote-line{margin-top:1px !important;padding:1px 2px !important;font-size:4px !important;line-height:1 !important;overflow:hidden !important;white-space:nowrap !important;text-overflow:ellipsis !important}
+  .workshop-panel{display:flex !important;flex-direction:column !important;padding:2px !important}
+  .floor-heading{padding:2px 3px !important}.floor-heading h2{font-size:9px !important}.floor-heading p{font-size:5px !important}
+  .production-world{min-height:0 !important;max-height:none !important;flex:1 1 auto !important;padding:1px !important;gap:2px !important;overflow-y:auto !important}
+  .production-lane{min-height:35px !important}
+  .lane-head{padding:1px 3px !important;font-size:5px !important}.lane-head small{font-size:4px !important}
+  .lane-sprites{height:21px !important}.production-sprite{width:21px !important;height:21px !important}
+  .workshop-note{margin-top:1px !important;padding:2px !important;font-size:4px !important;line-height:1 !important}
+  .recipe-panel{display:flex !important;flex-direction:column !important;padding:2px !important}
+  .store-heading{padding:2px 3px !important}.store-overline{font-size:4px !important}.store-heading h2{font-size:11px !important}
+  .tab-row{margin:1px 0 !important;padding:1px !important;gap:1px !important}.tab-btn{padding:2px 1px !important;font-size:4px !important}.tab-btn span{min-width:8px !important;height:8px !important;font-size:4px !important}
+  .recipe-panel .tab-content{min-height:0 !important;max-height:none !important;flex:1 1 auto !important;overflow:hidden !important}
+  .subhead{padding:1px 2px 2px !important}.subhead strong{font-size:6px !important}.subhead small{font-size:4px !important}
+  .building-list{gap:1px !important;overflow-y:auto !important}
+  .building-row{min-height:34px !important;grid-template-columns:21px minmax(0,1fr) 48px !important;gap:2px !important;padding:2px !important}
+  .building-art{width:21px !important;height:21px !important}
+  .building-name{font-size:6px !important;line-height:1 !important}.building-description{font-size:4px !important;line-height:1 !important;-webkit-line-clamp:2 !important}.building-meta{font-size:4px !important;margin-top:0 !important}
+  .building-buy{min-width:48px !important;padding:2px 1px !important;font-size:4px !important}.building-buy strong{font-size:6px !important}.building-buy small{font-size:4px !important}
+  .bottom-bar{min-height:20px !important;padding:1px 2px !important}
+}
+
+/* =============================================================
+   FINAL CLEAN RESPONSIVE GEOMETRY v3
+   Existing visual design only. No new UI/styling.
+   ============================================================= */
+
+@media (min-width:721px){
+  html, body{
+    width:100%;
+    height:100%;
+    min-height:100%;
+    overflow:hidden !important;
+  }
+  body{
+    display:grid !important;
+    place-items:center !important;
+    padding:0 !important;
+  }
+  .app-shell{
+    width:min(100vw, calc(100dvh * 16 / 9)) !important;
+    height:min(100dvh, calc(100vw * 9 / 16)) !important;
+    max-width:none !important;
+    min-height:0 !important;
+    aspect-ratio:16 / 9 !important;
+    display:grid !important;
+    grid-template-rows:52px 32px minmax(0,1fr) 32px !important;
+    overflow:hidden !important;
+  }
+  .game-grid{
+    display:grid !important;
+    grid-template-columns:minmax(0,.75fr) minmax(0,1.05fr) minmax(0,1.20fr) !important;
+    grid-template-rows:minmax(0,1fr) !important;
+    gap:6px !important;
+    width:100% !important;
+    height:100% !important;
+    min-width:0 !important;
+    min-height:0 !important;
+    overflow:hidden !important;
+  }
+  .game-grid > .panel{
+    grid-column:auto !important;
+    grid-row:auto !important;
+    width:100% !important;
+    height:100% !important;
+    min-width:0 !important;
+    min-height:0 !important;
+    max-width:none !important;
+    max-height:none !important;
+  }
+  .bake-panel,
+  .workshop-panel,
+  .recipe-panel{
+    min-width:0 !important;
+    min-height:0 !important;
+    overflow:hidden !important;
+  }
+  .bake-panel{
+    display:grid !important;
+    grid-template-rows:auto auto minmax(0,1fr) auto auto !important;
+  }
+  .cookie-stage{
+    min-width:0 !important;
+    min-height:0 !important;
+    max-height:none !important;
+    overflow:hidden !important;
+    display:grid !important;
+    place-items:center !important;
+    margin:0 !important;
+    padding:4px !important;
+  }
+  .big-cookie{
+    width:min(76%, 350px) !important;
+    max-width:350px !important;
+    max-height:100% !important;
+    align-self:center !important;
+    justify-self:center !important;
+  }
+  .workshop-panel{
+    display:flex !important;
+    flex-direction:column !important;
+  }
+  .production-world{
+    flex:1 1 0 !important;
+    min-height:0 !important;
+    max-height:none !important;
+    overflow-y:auto !important;
+    overflow-x:hidden !important;
+  }
+  .recipe-panel{
+    display:flex !important;
+    flex-direction:column !important;
+  }
+  .recipe-panel .tab-content{
+    display:flex !important;
+    flex-direction:column !important;
+    flex:1 1 0 !important;
+    min-height:0 !important;
+    max-height:none !important;
+    overflow:hidden !important;
+  }
+  .recipe-panel .store-view{
+    display:flex !important;
+    flex-direction:column !important;
+    flex:1 1 0 !important;
+    min-height:0 !important;
+  }
+  .recipe-panel .building-list,
+  .recipe-panel .upgrade-list,
+  .recipe-panel .achievement-grid,
+  .recipe-panel .stats-list{
+    flex:1 1 0 !important;
+    min-height:0 !important;
+    overflow-y:auto !important;
+    overflow-x:hidden !important;
+  }
+  .recipe-panel .building-row{
+    grid-template-columns:32px minmax(0,1fr) 68px !important;
+    gap:5px !important;
+    min-width:0 !important;
+    width:100% !important;
+  }
+  .recipe-panel .building-description{
+    display:-webkit-box !important;
+    -webkit-box-orient:vertical !important;
+    -webkit-line-clamp:2 !important;
+    overflow:hidden !important;
+    min-width:0 !important;
+    white-space:normal !important;
+  }
+}
+
+@media (min-width:721px) and (max-width:900px){
+  .app-shell{
+    grid-template-rows:40px 24px minmax(0,1fr) 24px !important;
+  }
+  .topbar{min-height:40px !important;padding:4px 6px !important}
+  .brand-stamp{width:28px !important;height:28px !important}
+  .brand-copy strong{font-size:15px !important}
+  .brand-copy small{font-size:5px !important}
+  .top-link{min-height:26px !important;padding:4px 6px !important;font-size:7px !important}
+  .icon-btn{width:27px !important;min-height:27px !important}
+  .news-ticker{min-height:24px !important;margin:2px 0 !important;padding:3px 6px !important}
+  .news-ticker strong{font-size:8px !important}
+  .panel{border-width:3px !important}
+  .panel-kicker{min-height:22px !important;padding:3px 5px !important;font-size:6px !important}
+  .game-grid{gap:4px !important}
+  .cookie-counter{padding:7px 3px 3px !important;gap:2px !important}
+  .cookie-counter strong{font-size:clamp(18px,2.4vw,25px) !important}
+  .cookie-counter span{font-size:9px !important}
+  .big-cookie{width:min(72%,150px) !important}
+  .click-hint{font-size:6px !important}
+  .click-hint span{font-size:10px !important}
+  .bake-mini-stats{padding:4px 3px !important}
+  .bake-mini-stats small{font-size:6px !important}
+  .bake-mini-stats strong{font-size:8px !important}
+  .bake-footer{padding:4px 3px !important}
+  .bake-footer small{font-size:5px !important}
+  .bake-footer strong{font-size:7px !important}
+  .quote-line{margin-top:3px !important;padding:3px 4px !important;font-size:7px !important}
+  .floor-heading{padding:6px 5px 5px !important}
+  .floor-heading h2{font-size:14px !important}
+  .floor-heading p{font-size:7px !important}
+  .floor-lamp{width:24px !important;height:24px !important}
+  .production-world{padding:2px !important;gap:3px !important}
+  .production-lane{min-height:58px !important}
+  .lane-sprites{height:35px !important}
+  .production-sprite{width:31px !important;height:32px !important}
+  .lane-head small{font-size:5px !important}
+  .store-heading{padding:4px 5px !important}
+  .store-overline{font-size:5px !important}
+  .store-heading h2{font-size:13px !important}
+  .subhead{padding:3px 4px 4px !important}
+  .subhead strong{font-size:7px !important}
+  .subhead small{font-size:5px !important}
+  .building-list{gap:3px !important;padding:2px !important}
+  .recipe-panel .building-row{
+    grid-template-columns:29px minmax(0,1fr) 62px !important;
+    min-height:46px !important;
+    gap:4px !important;
+    padding:3px !important;
+  }
+  .building-art{width:29px !important;height:29px !important}
+  .building-name{font-size:7px !important;line-height:1.05 !important}
+  .building-description{font-size:6px !important;line-height:1.1 !important}
+  .building-meta{font-size:5px !important}
+  .building-buy{min-width:62px !important;padding:3px 2px !important;font-size:5px !important}
+  .building-buy strong{font-size:6px !important}
+  .building-buy small{font-size:4px !important}
+}
+
+@media (max-width:720px) and (orientation:landscape){
+  body{padding:0 !important;overflow:hidden !important}
+  .app-shell{
+    width:100vw !important;
+    height:100dvh !important;
+    min-height:0 !important;
+    aspect-ratio:auto !important;
+    display:grid !important;
+    grid-template-rows:34px 22px minmax(0,1fr) 20px !important;
+    overflow:hidden !important;
+  }
+  .game-grid{
+    display:grid !important;
+    grid-template-columns:minmax(0,.74fr) minmax(0,1.06fr) minmax(0,1.20fr) !important;
+    grid-template-rows:minmax(0,1fr) !important;
+    gap:3px !important;
+    height:100% !important;
+    min-width:0 !important;
+    min-height:0 !important;
+    overflow:hidden !important;
+  }
+  .game-grid > .panel{
+    grid-column:auto !important;
+    grid-row:auto !important;
+    width:100% !important;
+    height:100% !important;
+    min-width:0 !important;
+    min-height:0 !important;
+    overflow:hidden !important;
+  }
+  .panel{border-width:2px !important}
+  .bake-panel{
+    display:grid !important;
+    grid-template-rows:18px 30px minmax(0,1fr) 28px 16px !important;
+    padding:2px !important;
+  }
+  .panel-kicker{min-height:18px !important;padding:2px 3px !important;font-size:5px !important}
+  .cookie-counter{padding:2px !important;gap:1px !important}
+  .cookie-counter strong{font-size:12px !important;line-height:1 !important}
+  .cookie-counter span{font-size:5px !important}
+  .cookie-stage{
+    min-height:0 !important;
+    height:auto !important;
+    max-height:none !important;
+    margin:0 !important;
+    padding:1px !important;
+    overflow:hidden !important;
+    display:grid !important;
+    place-items:center !important;
+  }
+  .big-cookie{
+    width:min(72%, 106px) !important;
+    max-width:106px !important;
+    max-height:106px !important;
+    align-self:center !important;
+    justify-self:center !important;
+    margin:0 !important;
+  }
+  .click-hint{font-size:4px !important;bottom:2% !important}
+  .click-hint span{font-size:7px !important}
+  .bake-mini-stats{padding:2px !important;gap:2px !important}
+  .bake-mini-stats>div{padding:2px !important}
+  .bake-mini-stats small{font-size:3.5px !important}
+  .bake-mini-stats strong{font-size:5px !important}
+  .bake-footer{padding:2px !important}
+  .bake-footer small{font-size:3.5px !important}
+  .bake-footer strong{font-size:5px !important}
+  .quote-line{margin:1px 0 0 !important;padding:1px 2px !important;font-size:3.5px !important;line-height:1 !important;white-space:nowrap !important;overflow:hidden !important;text-overflow:ellipsis !important}
+  .workshop-panel{display:flex !important;flex-direction:column !important;padding:2px !important}
+  .floor-heading{padding:2px 3px !important}
+  .floor-heading h2{font-size:8px !important}
+  .floor-heading p{font-size:4px !important}
+  .floor-lamp{width:18px !important;height:18px !important}
+  .production-world{flex:1 1 0 !important;min-height:0 !important;padding:1px !important;gap:2px !important;overflow-y:auto !important}
+  .production-lane{min-height:33px !important}
+  .lane-head{padding:1px 2px !important;font-size:4px !important}
+  .lane-head small{font-size:3px !important}
+  .lane-sprites{height:20px !important}
+  .production-sprite{width:20px !important;height:20px !important}
+  .workshop-note{margin-top:1px !important;padding:1px 2px !important;font-size:3px !important;line-height:1 !important}
+  .recipe-panel{display:flex !important;flex-direction:column !important;padding:2px !important}
+  .store-heading{padding:2px 3px !important}
+  .store-overline{font-size:3px !important}
+  .store-heading h2{font-size:9px !important}
+  .tab-row{margin:1px 0 !important;padding:1px !important;gap:1px !important}
+  .tab-btn{padding:2px 1px !important;font-size:3.5px !important}
+  .tab-btn span{min-width:7px !important;height:7px !important;font-size:3px !important}
+  .recipe-panel .tab-content{display:flex !important;flex-direction:column !important;flex:1 1 0 !important;min-height:0 !important;overflow:hidden !important}
+  .store-view{display:flex !important;flex-direction:column !important;flex:1 1 0 !important;min-height:0 !important}
+  .subhead{padding:1px 2px 2px !important}
+  .subhead strong{font-size:5px !important}
+  .subhead small{font-size:3px !important}
+  .building-list{display:flex !important;flex-direction:column !important;gap:1px !important;min-height:0 !important;flex:1 1 0 !important;overflow-y:auto !important;padding:1px !important}
+  .recipe-panel .building-row{
+    grid-template-columns:20px minmax(0,1fr) 50px !important;
+    min-height:32px !important;
+    gap:2px !important;
+    padding:2px !important;
+  }
+  .building-art{width:20px !important;height:20px !important}
+  .building-name{font-size:5.5px !important;line-height:1 !important}
+  .building-description{font-size:3.5px !important;line-height:1 !important;-webkit-line-clamp:2 !important}
+  .building-meta{font-size:3px !important;line-height:1 !important}
+  .building-buy{min-width:50px !important;padding:2px 1px !important;font-size:3px !important}
+  .building-buy strong{font-size:5px !important}
+  .building-buy small{font-size:3px !important}
+  .bottom-bar{min-height:20px !important;padding:1px 2px !important}
+}
+
+/* v4 — 836px landscape shop readability fix
+   Keep the existing UI/tabs. Only redistribute column width and let building
+   descriptions wrap naturally instead of being clipped. */
+@media (min-width:721px) and (max-width:900px) and (orientation:landscape){
+  .game-grid{
+    grid-template-columns:minmax(0,.72fr) minmax(0,.98fr) minmax(0,1.30fr) !important;
+    gap:4px !important;
+  }
+
+  .recipe-panel .building-list{
+    padding:3px !important;
+    gap:3px !important;
+    overflow-y:auto !important;
+    overflow-x:hidden !important;
+  }
+
+  .recipe-panel .building-row{
+    grid-template-columns:28px minmax(0,1fr) 56px !important;
+    min-height:54px !important;
+    gap:4px !important;
+    padding:4px !important;
+    align-items:center !important;
+  }
+
+  .recipe-panel .building-art{
+    width:28px !important;
+    height:28px !important;
+  }
+
+  .recipe-panel .building-name{
+    font-size:8px !important;
+    line-height:1.08 !important;
+    white-space:nowrap !important;
+    overflow:hidden !important;
+    text-overflow:ellipsis !important;
+  }
+
+  .recipe-panel .building-description{
+    display:block !important;
+    white-space:normal !important;
+    overflow:visible !important;
+    text-overflow:clip !important;
+    -webkit-line-clamp:unset !important;
+    font-size:6.5px !important;
+    line-height:1.2 !important;
+    margin-top:2px !important;
+  }
+
+  .recipe-panel .building-meta{
+    font-size:5px !important;
+    line-height:1.1 !important;
+    margin-top:2px !important;
+  }
+
+  .recipe-panel .building-buy{
+    min-width:56px !important;
+    width:56px !important;
+    padding:3px 2px !important;
+    font-size:5px !important;
+  }
+
+  .recipe-panel .building-buy strong{font-size:7px !important}
+  .recipe-panel .building-buy small{font-size:4px !important}
+
+  .recipe-panel .tab-row{
+    grid-template-columns:repeat(4,minmax(0,1fr)) !important;
+  }
+
+  .recipe-panel .tab-btn{
+    font-size:7px !important;
+    padding:6px 2px !important;
+  }
+}
+
+
+/* ==========================================================
+   FINAL CLEAN RESPONSIVE LAYOUT
+   Geometry only. Existing artwork, controls, tabs and copy stay untouched.
+   ========================================================== */
+
+/* Hidden tab panels must always stay hidden, even when responsive rules set
+   display:flex on the common tab-content class. */
+.recipe-panel .tab-content[hidden]{display:none !important}
+
+/* Desktop / full 16:9 composition. */
+@media (min-width:901px){
+  html,body{min-width:0;overflow:hidden}
+  body{padding:10px;background-color:#1f354e}
+  .app-shell{
+    width:min(calc(100vw - 20px),1600px) !important;
+    height:min(calc(100dvh - 20px),calc((100vw - 20px) * 9 / 16)) !important;
+    max-width:none !important;
+    min-height:0 !important;
+    margin:0 auto !important;
+    display:grid !important;
+    grid-template-rows:auto auto minmax(0,1fr) auto !important;
+    overflow:hidden !important;
+  }
+  .game-grid{
+    display:grid !important;
+    grid-template-columns:minmax(0,0.95fr) minmax(0,1.30fr) minmax(0,1.00fr) !important;
+    grid-template-rows:minmax(0,1fr) !important;
+    gap:7px !important;
+    min-width:0 !important;
+    min-height:0 !important;
+    height:100% !important;
+    overflow:hidden !important;
+  }
+  .game-grid > .bake-panel,
+  .game-grid > .workshop-panel,
+  .game-grid > .recipe-panel{
+    grid-column:auto !important;
+    grid-row:auto !important;
+    min-width:0 !important;
+    min-height:0 !important;
+    height:100% !important;
+  }
+  .bake-panel,.workshop-panel,.recipe-panel{overflow:hidden !important}
+  .cookie-stage{min-height:0 !important;max-height:none !important;flex:1 1 auto !important;overflow:hidden !important}
+  .big-cookie{width:min(82%,340px) !important;max-width:340px !important}
+  .workshop-panel .production-world{min-height:0 !important;max-height:none !important;flex:1 1 auto !important;overflow-y:auto !important}
+  .recipe-panel{display:flex !important;flex-direction:column !important}
+  .recipe-panel .tab-row{flex:0 0 auto !important}
+  .recipe-panel .tab-content{min-height:0 !important;max-height:none !important;flex:1 1 auto !important;overflow:hidden !important}
+  .recipe-panel .store-view{display:flex !important;flex-direction:column !important;min-height:0 !important}
+  .recipe-panel .building-list,
+  .recipe-panel .upgrade-list,
+  .recipe-panel .achievement-grid,
+  .recipe-panel .stats-list{min-height:0 !important;flex:1 1 auto !important;overflow-y:auto !important;overflow-x:hidden !important}
+}
+
+/* Small landscape screens: keep all 3 existing main panels on one row.
+   The right-hand panel remains one panel with its existing tabs; it never
+   expands into a second row and it never merges the tab contents. */
+@media (min-width:721px) and (max-width:900px) and (orientation:landscape){
+  html,body{width:100%;height:100%;min-width:0;min-height:0;overflow:hidden}
+  body{padding:0 !important;display:block !important}
+  .app-shell{
+    width:100vw !important;
+    height:100dvh !important;
+    max-width:none !important;
+    min-height:0 !important;
+    margin:0 !important;
+    display:grid !important;
+    grid-template-rows:38px 24px minmax(0,1fr) 24px !important;
+    overflow:hidden !important;
+  }
+  .topbar{min-height:0 !important;height:38px !important;padding:3px 6px !important}
+  .brand-stamp{width:28px !important;height:28px !important}
+  .brand-copy strong{font-size:15px !important}
+  .brand-copy small{font-size:5px !important}
+  .top-actions{gap:3px !important}
+  .save-status{font-size:0 !important;margin:0 !important}
+  .top-link{min-height:25px !important;padding:4px 6px !important;font-size:6px !important}
+  .icon-btn{width:27px !important;min-height:25px !important}
+  .news-ticker{height:24px !important;min-height:24px !important;margin:2px 0 !important;padding:3px 6px !important}
+  .news-ticker strong{font-size:8px !important}
+
+  .game-grid{
+    display:grid !important;
+    grid-template-columns:minmax(0,0.24fr) minmax(0,0.36fr) minmax(0,0.40fr) !important;
+    grid-template-rows:minmax(0,1fr) !important;
+    gap:4px !important;
+    width:100% !important;
+    height:100% !important;
+    min-width:0 !important;
+    min-height:0 !important;
+    overflow:hidden !important;
+  }
+  .game-grid > .bake-panel,
+  .game-grid > .workshop-panel,
+  .game-grid > .recipe-panel{
+    grid-column:auto !important;
+    grid-row:auto !important;
+    width:100% !important;
+    height:100% !important;
+    min-width:0 !important;
+    min-height:0 !important;
+    max-width:none !important;
+    overflow:hidden !important;
+  }
+
+  .panel{border-width:3px !important}
+  .panel-kicker{height:20px !important;min-height:20px !important;padding:2px 4px !important;font-size:5px !important}
+  .chapter-mark{font-size:5px !important}
+
+  /* Bakery: all non-cookie elements stay above/below the stage, so the
+     clickable cookie stays centered instead of being pushed to the bottom. */
+  .bake-panel{display:flex !important;flex-direction:column !important;padding:3px !important}
+  .cookie-counter{flex:0 0 auto !important;padding:4px 2px 2px !important;gap:1px !important}
+  .cookie-counter strong{font-size:clamp(15px,2.1vw,22px) !important;line-height:1 !important}
+  .cookie-counter span{font-size:7px !important}
+  .cookie-stage{flex:1 1 0 !important;min-height:0 !important;max-height:none !important;height:auto !important;margin:0 !important;padding:0 !important;display:grid !important;place-items:center !important;overflow:hidden !important}
+  .big-cookie{width:min(84%,150px) !important;max-width:150px !important;aspect-ratio:1 !important;align-self:center !important;justify-self:center !important}
+  .click-hint{font-size:5px !important;bottom:4% !important}
+  .click-hint span{font-size:8px !important}
+  .bake-mini-stats{flex:0 0 auto !important;padding:3px 2px !important;gap:2px !important}
+  .bake-mini-stats>div{padding:2px 3px !important}
+  .bake-mini-stats small{font-size:4px !important}
+  .bake-mini-stats strong{font-size:6px !important}
+  .bake-footer{flex:0 0 auto !important;padding:3px 2px !important}
+  .bake-footer small{font-size:4px !important}
+  .bake-footer strong{font-size:5px !important}
+  .tap-icon,.streak-flame{width:18px !important;height:18px !important;font-size:9px !important}
+  .quote-line{flex:0 0 auto !important;margin:2px 0 0 !important;padding:2px 3px !important;font-size:5px !important;line-height:1.05 !important;white-space:nowrap !important;overflow:hidden !important;text-overflow:ellipsis !important}
+
+  /* Workshop */
+  .workshop-panel{display:flex !important;flex-direction:column !important;padding:3px !important}
+  .floor-heading{flex:0 0 auto !important;padding:5px 4px 4px !important}
+  .floor-heading h2{font-size:13px !important}
+  .floor-heading p{font-size:5px !important}
+  .floor-lamp{width:22px !important;height:22px !important}
+  .production-world{flex:1 1 0 !important;min-height:0 !important;max-height:none !important;overflow-y:auto !important;overflow-x:hidden !important;padding:2px !important;gap:3px !important}
+  .production-lane{min-height:55px !important}
+  .lane-head{padding:3px 4px !important;font-size:7px !important;gap:4px !important}
+  .lane-head small{font-size:5px !important}
+  .lane-sprites{height:33px !important}
+  .production-sprite{width:28px !important;height:28px !important}
+  .workshop-note{flex:0 0 auto !important;margin-top:2px !important;padding:2px 3px !important;font-size:4px !important;line-height:1.05 !important}
+
+  /* Shop panel: one active tab only. The tab strip stays intact; all hidden
+     panels remain hidden. */
+  .recipe-panel{display:flex !important;flex-direction:column !important;padding:3px !important}
+  .store-heading{flex:0 0 auto !important;padding:3px 4px !important}
+  .store-overline{font-size:4px !important}
+  .store-heading h2{font-size:13px !important}
+  .buy-quantity{font-size:5px !important}
+  .buy-quantity select{max-width:48px !important;padding:3px !important;font-size:7px !important}
+  .tab-row{flex:0 0 auto !important;margin:3px 0 !important;padding:2px !important;gap:2px !important;grid-template-columns:repeat(4,minmax(0,1fr)) !important}
+  .tab-btn{min-width:0 !important;padding:4px 1px !important;font-size:5px !important;white-space:nowrap !important}
+  .tab-btn span{min-width:9px !important;height:9px !important;font-size:4px !important}
+  .recipe-panel .tab-content{display:block !important;flex:1 1 0 !important;min-height:0 !important;max-height:none !important;overflow:hidden !important;padding:0 2px 3px !important}
+  .recipe-panel .tab-content[hidden]{display:none !important}
+  .recipe-panel .store-view{display:flex !important;flex-direction:column !important;min-height:0 !important}
+  .subhead{flex:0 0 auto !important;padding:3px 3px 4px !important}
+  .subhead strong{font-size:7px !important}
+  .subhead small{font-size:4px !important}
+  .recipe-panel .building-list{display:flex !important;flex-direction:column !important;gap:2px !important;flex:1 1 0 !important;min-height:0 !important;overflow-y:auto !important;overflow-x:hidden !important;padding:2px !important}
+  .recipe-panel .building-row{flex:0 0 auto !important;grid-template-columns:27px minmax(0,1fr) 58px !important;min-height:55px !important;gap:3px !important;padding:3px !important}
+  .recipe-panel .building-art{width:27px !important;height:27px !important}
+  .recipe-panel .building-name{font-size:7px !important;line-height:1.05 !important;white-space:nowrap !important;overflow:hidden !important;text-overflow:ellipsis !important}
+  .recipe-panel .building-description{font-size:5.2px !important;line-height:1.15 !important;white-space:normal !important;overflow:visible !important;text-overflow:clip !important;display:block !important;margin-top:2px !important}
+  .recipe-panel .building-meta{font-size:4px !important;line-height:1.1 !important;margin-top:2px !important}
+  .recipe-panel .building-buy{min-width:58px !important;width:58px !important;padding:3px 2px !important}
+  .recipe-panel .building-buy strong{font-size:6px !important}
+  .recipe-panel .building-buy small{font-size:4px !important}
+
+  .bottom-bar{height:24px !important;min-height:24px !important;padding:2px 4px 0 !important}
+  .footer-left,.footer-right{font-size:4px !important;gap:4px !important}
+  .footer-note{font-size:4px !important}
+  .prestige-btn{padding:3px 4px !important;font-size:5px !important}
+}
+
+/* Even smaller landscape phones (e.g. 640x360). Keep the same three columns;
+   only make the contents more compact. */
+@media (max-width:720px) and (orientation:landscape){
+  .app-shell{grid-template-rows:32px 21px minmax(0,1fr) 20px !important}
+  .topbar{height:32px !important;min-height:32px !important;padding:2px 4px !important}
+  .brand-stamp{width:24px !important;height:24px !important}
+  .brand-copy strong{font-size:12px !important}
+  .brand-copy small{font-size:4px !important}
+  .top-link{min-height:22px !important;padding:3px 4px !important;font-size:5px !important}
+  .icon-btn{width:23px !important;min-height:22px !important}
+  .news-ticker{height:21px !important;min-height:21px !important;margin:1px 0 !important;padding:2px 4px !important;gap:4px !important}
+  .ticker-label{font-size:4px !important;padding:2px 4px !important}
+  .news-ticker strong{font-size:6px !important}
+  .game-grid{grid-template-columns:minmax(0,.22fr) minmax(0,.37fr) minmax(0,.41fr) !important;gap:3px !important}
+  .panel{border-width:2px !important}
+  .panel-kicker{height:17px !important;min-height:17px !important;padding:2px 3px !important;font-size:4px !important}
+  .chapter-mark{font-size:4px !important}
+
+  .cookie-counter{padding:3px 1px 1px !important}
+  .cookie-counter strong{font-size:11px !important}
+  .cookie-counter span{font-size:4px !important}
+  .big-cookie{width:min(82%,98px) !important;max-width:98px !important}
+  .click-hint{font-size:3.5px !important}
+  .click-hint span{font-size:6px !important}
+  .bake-mini-stats{padding:2px 1px !important}
+  .bake-mini-stats>div{padding:1px 2px !important}
+  .bake-mini-stats small{font-size:3px !important}
+  .bake-mini-stats strong{font-size:4px !important}
+  .bake-footer{padding:2px 1px !important}
+  .bake-footer small{font-size:3px !important}
+  .bake-footer strong{font-size:4px !important}
+  .tap-icon,.streak-flame{width:14px !important;height:14px !important;font-size:7px !important}
+  .quote-line{font-size:3px !important;padding:1px 2px !important}
+
+  .floor-heading{padding:3px 3px 2px !important}
+  .floor-heading h2{font-size:8px !important}
+  .floor-heading p{font-size:3.5px !important}
+  .floor-lamp{width:16px !important;height:16px !important}
+  .production-world{padding:1px !important;gap:2px !important}
+  .production-lane{min-height:30px !important}
+  .lane-head{padding:1px 2px !important;font-size:3.5px !important}
+  .lane-head small{font-size:2.8px !important}
+  .lane-sprites{height:18px !important}
+  .production-sprite{width:18px !important;height:18px !important}
+  .workshop-note{font-size:2.8px !important;padding:1px 2px !important}
+
+  .store-heading{padding:2px 3px !important}
+  .store-overline{font-size:2.8px !important}
+  .store-heading h2{font-size:8px !important}
+  .buy-quantity{font-size:3.5px !important}
+  .buy-quantity select{max-width:40px !important;padding:2px !important;font-size:5px !important}
+  .tab-row{margin:2px 0 !important;padding:1px !important;gap:1px !important}
+  .tab-btn{padding:2px 1px !important;font-size:3.2px !important}
+  .tab-btn span{min-width:6px !important;height:6px !important;font-size:2.8px !important}
+  .subhead{padding:2px 2px 2px !important}
+  .subhead strong{font-size:4px !important}
+  .subhead small{font-size:2.8px !important}
+  .recipe-panel .building-list{gap:1px !important;padding:1px !important}
+  .recipe-panel .building-row{grid-template-columns:19px minmax(0,1fr) 46px !important;min-height:31px !important;gap:2px !important;padding:2px !important}
+  .recipe-panel .building-art{width:19px !important;height:19px !important}
+  .recipe-panel .building-name{font-size:4.7px !important}
+  .recipe-panel .building-description{font-size:3.3px !important;line-height:1.08 !important;margin-top:1px !important}
+  .recipe-panel .building-meta{font-size:2.8px !important;margin-top:1px !important}
+  .recipe-panel .building-buy{min-width:46px !important;width:46px !important;padding:2px 1px !important}
+  .recipe-panel .building-buy strong{font-size:4.3px !important}
+  .recipe-panel .building-buy small{font-size:2.8px !important}
+  .bottom-bar{height:20px !important;min-height:20px !important;padding:1px 2px !important}
+  .footer-left,.footer-right,.footer-note{font-size:3px !important}
+  .prestige-btn{padding:2px 3px !important;font-size:3.5px !important}
+}
+
+/* Portrait phones: do not squeeze the desktop interface. */
+@media (max-width:720px) and (orientation:portrait){
+  .app-shell{display:none !important}
+  .rotate-notice{display:flex !important}
+}

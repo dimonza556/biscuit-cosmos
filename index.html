@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#244d78">
+  <meta name="description" content="Build a strange little bakery, bake biscuits, and discover cosmic recipes.">
+  <meta name="color-scheme" content="light">
+  <title>Biscuit Cosmos — Cosmic Bakery</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <header class="topbar">
+      <a class="brand" href="#top" id="brandMark" aria-label="Biscuit Cosmos home">
+        <span class="brand-stamp" aria-hidden="true"><img src="assets/big-cookie.png" alt=""></span>
+        <span class="brand-copy"><strong>BISCUIT <em>COSMOS</em></strong><small id="brandTagline" data-i18n="brandTagline">THE STRANGEST LITTLE BAKERY IN SPACE</small></span>
+      </a>
+      <div class="top-actions">
+        <label class="language-switch" title="Language"><span id="languageLabel" data-i18n="languageLabel">LANG</span><select id="languageSelect" aria-label="Language"><option value="en">EN</option><option value="ru">RU</option><option value="de">DE</option></select></label>
+        <div class="save-status" id="saveStatus"><span class="save-dot"></span><span id="saveStatusLabel">ALL CRUMBS SAVED</span></div>
+        <button class="top-link" id="recipesTop" data-i18n="recipesTop" type="button" data-tab="upgrades">RECIPES</button>
+        <button class="top-link" id="badgesTop" data-i18n="badgesTop" type="button" data-tab="achievements">BADGES</button>
+        <button class="icon-btn" id="soundToggle" aria-label="Toggle sound" title="Sound">♫</button>
+        <button class="icon-btn" id="settingsOpen" aria-label="Open settings" title="Options">⚙</button>
+      </div>
+    </header>
+
+    <div class="news-ticker" aria-live="polite">
+      <span class="ticker-label" id="tickerLabel" data-i18n="tickerLabel">BAKERY NEWS</span>
+      <span class="ticker-star">✦</span>
+      <strong id="newsLine">Fresh batch! Tiny crumbs are making very big plans.</strong>
+      <span class="ticker-star">✦</span>
+    </div>
+
+    <main class="game-grid" id="top">
+      <section class="bake-panel panel">
+        <div class="panel-kicker"><span id="bakeryKicker" data-i18n="bakeryKicker">YOUR LITTLE BAKERY</span><span class="kicker-line"></span><span class="chapter-mark">NO. 001</span></div>
+        <div class="cookie-counter">
+          <strong id="cookieCount">0 cookies</strong>
+          <span id="cpsCount">0 per second</span>
+        </div>
+        <div class="cookie-stage" id="cookieStage">
+          <div class="stage-glow"></div>
+          <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+          <span class="orbit-dot dot-a"></span><span class="orbit-dot dot-b"></span><span class="orbit-dot dot-c"></span>
+          <button class="big-cookie" id="bigCookie" aria-label="Bake one cookie">
+            <img class="cookie-art" src="assets/big-cookie.png" alt="A big chocolate-chip biscuit" draggable="false">
+          </button>
+          <div class="click-hint" id="clickHint">CLICK THE BISCUIT <span>✧</span></div>
+          <div class="floating-sugar" id="floatingSugar" hidden></div>
+          <div class="crumb-particles" id="crumbParticles" aria-hidden="true"></div>
+        </div>
+        <div class="bake-mini-stats">
+          <div><small id="perClickLabel" data-i18n="perClickLabel">PER CLICK</small><strong id="clickCount">1 cookie</strong></div>
+          <div><small id="allTimeLabel" data-i18n="allTimeLabel">BAKED ALL-TIME</small><strong id="lifetimeCount">0 cookies</strong></div>
+        </div>
+        <div class="bake-footer">
+          <div class="tap-total"><span class="tap-icon">✋</span><span><small id="manualLabel" data-i18n="manualLabel">MADE BY HAND</small><strong id="manualCount">0 cookies</strong></span></div>
+          <div class="bake-streak"><span class="streak-flame">✦</span><span><small id="quickClicksLabel" data-i18n="quickClicksLabel">QUICK CLICKS</small><strong id="streakCount">0 clicks</strong></span></div>
+        </div>
+        <div class="quote-line" id="flavourLine">“A warm cookie is a tiny hug with chocolate chips.”</div>
+      </section>
+
+      <section class="workshop-panel panel">
+        <div class="panel-kicker"><span id="floorKicker" data-i18n="floorKicker">THE BAKERY FLOOR</span><span class="kicker-line"></span><span class="chapter-mark" id="buildingOwned">0 OWNED</span></div>
+        <div class="floor-heading"><div><h2 id="floorTitle" data-i18n="floorTitle">Production</h2><p id="floorDescription" data-i18n="floorDescription">Your helpers are hard at work.</p></div><span class="floor-lamp">✦</span></div>
+        <div class="production-world" id="productionRows" aria-live="polite">
+          <div class="production-empty"><span class="empty-oven">♨</span><strong>The floor is quiet...</strong><small>Buy your first helper in the store.</small></div>
+        </div>
+        <div class="workshop-note"><span>✦</span><span id="workshopNote" data-i18n="workshopNote">Every helper makes cookies while you daydream.</span></div>
+      </section>
+
+      <aside class="recipe-panel panel">
+        <div class="store-heading">
+          <div><span class="store-overline" id="storeOverline" data-i18n="storeOverline">THE BAKERY</span><h2 id="storeTitle" data-i18n="storeTitle">STORE</h2></div>
+          <label class="buy-quantity"><span id="buyLabel" data-i18n="buyLabel">BUY</span> <select id="buyQuantity" aria-label="Building purchase quantity"><option value="1">×1</option><option value="10">×10</option><option value="100">×100</option><option value="max" id="quantityMax" data-i18n="quantityMax">MAX</option></select></label>
+        </div>
+        <div class="tab-row" id="tabRow" role="tablist" aria-label="Store tabs">
+          <button class="tab-btn active" id="storeTab" data-i18n="storeTab" data-tab="store" role="tab" aria-selected="true">STORE</button>
+          <button class="tab-btn" id="recipesTab" data-tab="upgrades" role="tab" aria-selected="false"><span id="recipesTabLabel" data-i18n="recipesTabLabel">RECIPES</span> <span id="upgradeBadge">0</span></button>
+          <button class="tab-btn" id="badgesTab" data-tab="achievements" role="tab" aria-selected="false"><span id="badgesTabLabel" data-i18n="badgesTabLabel">BADGES</span> <span id="achievementBadge">0</span></button>
+          <button class="tab-btn" id="statsTab" data-i18n="statsTab" data-tab="stats" role="tab" aria-selected="false">STATS</button>
+        </div>
+        <div class="tab-content store-view" id="storeView" role="tabpanel">
+          <div class="subhead"><strong id="storeSubhead" data-i18n="storeSubhead">Buildings & helpers</strong><small id="storeSubdesc" data-i18n="storeSubdesc">Buy more, bake more.</small></div>
+          <div class="building-list" id="buildingList" aria-live="polite"></div>
+        </div>
+        <div class="tab-content" id="upgradeView" role="tabpanel" hidden><div class="subhead"><strong id="upgradeSubhead" data-i18n="upgradeSubhead">Fresh ideas</strong><small id="upgradeSubdesc" data-i18n="upgradeSubdesc">Make every batch count.</small></div><div class="upgrade-list" id="upgradeList"></div></div>
+        <div class="tab-content" id="achievementView" role="tabpanel" hidden><div class="subhead"><strong id="achievementSubhead" data-i18n="achievementSubhead">Little milestones</strong><small id="achievementSubdesc" data-i18n="achievementSubdesc">Secrets are hiding in plain sight.</small></div><div class="achievement-grid" id="achievementList"></div></div>
+        <div class="tab-content" id="statsView" role="tabpanel" hidden><div class="subhead"><strong id="statsSubhead" data-i18n="statsSubhead">Your bakery story</strong><small id="statsSubdesc" data-i18n="statsSubdesc">Every crumb counts.</small></div><div class="stats-list" id="statsList"></div><div class="data-actions"><button class="small-action" id="exportSave" data-i18n="exportSave">EXPORT SAVE</button><button class="small-action" id="importSave" data-i18n="importSave">IMPORT SAVE</button><input id="importFile" type="file" accept="application/json" hidden></div><button class="reset-action" id="resetSave" data-i18n="resetSave">START A FRESH BATCH</button></div>
+        <div class="recipe-footer"><span class="recipe-seal">✦</span><span id="recipeHint">A recipe is just a suggestion from the universe.</span></div>
+      </aside>
+    </main>
+
+  <footer class="bottom-bar"><div class="footer-left"><span class="tiny-star">✦</span><span id="footerBaked" data-i18n="footerBaked">BAKED WITH CURIOSITY</span><span class="footer-divider">·</span><span id="versionLabel">BISCUIT COSMOS v1.0</span></div><div class="footer-right"><button id="prestigeButton" class="prestige-btn" disabled title="Reach 1 billion lifetime cookies to open the Star Oven"><span id="prestigeText">STAR OVEN</span> <span>✧</span><small id="prestigeLockText">LOCKED</small></button><span class="footer-note" id="footerNote" data-i18n="footerNote">A SMALL GAME ABOUT VERY BIG NUMBERS.</span></div></footer>
+  </div>
+
+  <div class="rotate-notice" id="rotateNotice" aria-live="polite">
+    <div class="rotate-card">
+      <div class="rotate-icon">↻</div>
+      <strong id="rotateTitle" data-i18n="rotateTitle">ПОВЕРНИТЕ ТЕЛЕФОН</strong>
+      <span id="rotateText" data-i18n="rotateText">Поверните экран в горизонтальный режим для полной версии пекарни.</span>
+    </div>
+  </div>
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+  <button class="sugar-star" id="sugarStar" aria-label="Catch the sugar star" hidden><span>✦</span><small id="sugarStarLabel">SUGAR<br>STAR!</small></button>
+
+  <dialog class="modal" id="settingsModal"><div class="modal-inner"><button class="modal-close" data-close="settingsModal" aria-label="Close settings">×</button><div class="modal-kicker" id="settingsKicker" data-i18n="settingsKicker">A LITTLE HOUSEKEEPING</div><h2 id="settingsTitle" data-i18n="settingsTitle">Bakery settings</h2><p id="settingsDesc" data-i18n="settingsDesc">Make yourself at home.</p><label class="setting-row"><span><strong id="motionTitle" data-i18n="motionTitle">Gentle motion</strong><small id="motionDesc" data-i18n="motionDesc">Reduce bounces and sparkle effects.</small></span><input type="checkbox" id="reducedMotion"></label><label class="setting-row"><span><strong id="numberTitle" data-i18n="numberTitle">Number style</strong><small id="numberDesc" data-i18n="numberDesc">Show full numbers instead of short forms.</small></span><input type="checkbox" id="fullNumbers"></label><label class="setting-row"><span><strong id="autosaveTitle" data-i18n="autosaveTitle">Autosave</strong><small id="autosaveDesc" data-i18n="autosaveDesc">Keep your bakery safe every few seconds.</small></span><input type="checkbox" id="autosaveToggle" checked></label><div class="modal-actions"><button class="primary-btn" id="settingsDone" data-i18n="settingsDone" data-close="settingsModal">ALL DONE</button></div></div></dialog>
+
+  <dialog class="modal prestige-modal" id="prestigeModal"><div class="modal-inner"><button class="modal-close" data-close="prestigeModal" aria-label="Close">×</button><div class="modal-kicker" id="prestigeKicker" data-i18n="prestigeKicker">THE UNIVERSE HAS A FRESH IDEA</div><h2 id="prestigeTitle" data-i18n="prestigeTitle">Open the Star Oven?</h2><p id="prestigeDescription">Start a new batch and turn a little of your lifetime baking into permanent Stardust. Your buildings and ordinary cookies will reset; your Stardust, keepsakes and discoveries will stay.</p><div class="prestige-reward" id="prestigeReward">+1 Stardust</div><button class="primary-btn" id="confirmPrestige" data-i18n="confirmPrestige">BEGIN A NEW BATCH</button></div></dialog>
+
+  <script src="poki-bridge.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
